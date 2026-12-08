@@ -35,9 +35,8 @@ class PlayerStatistics
      */
     public function __invoke(User $player, ?int $year = null): array
     {
-        $standings = $this->withGameStats(User::role('member')->notBanned(), $year)->get()
+        $standings = $this->standings($year)
             ->filter(fn (User $user) => $user->completed_played > 0)
-            ->sortByDesc('completed_points')
             ->values();
 
         $totals = $this->withGameStats(User::query()->whereKey($player->id), $year)->firstOrFail();
@@ -75,6 +74,23 @@ class PlayerStatistics
             ]),
             'recent' => $participations->take(self::RECENT_GAMES),
         ];
+    }
+
+    /**
+     * Alle spelers op volgorde van de stand (meeste punten eerst, dan op naam),
+     * met completed_points en completed_played. Spelers zonder wedstrijden staan achteraan.
+     *
+     * @return Collection<int, User>
+     */
+    public function standings(?int $year = null): Collection
+    {
+        return $this->withGameStats(User::role('member')->notBanned()->with('profile'), $year)
+            ->get()
+            ->sortBy([
+                fn (User $a, User $b) => (int) $b->completed_points <=> (int) $a->completed_points,
+                fn (User $a, User $b) => strcasecmp($a->username, $b->username),
+            ])
+            ->values();
     }
 
     /**

@@ -85,14 +85,12 @@ test('team page works without any games', function () {
     $this->get('/team')->assertOk()->assertSee('Nog geen wedstrijden gespeeld');
 });
 
-test('team page steps to the next and previous player, wrapping around', function () {
-    teamPlayer('anna');
-    teamPlayer('bert');
-    teamPlayer('cor');
+test('team players are listed in standings order', function () {
+    $users = ['anna' => teamPlayer('anna'), 'bert' => teamPlayer('bert'), 'cor' => teamPlayer('cor')];
+    completedGame('2026-12-01', ['anna' => 1, 'bert' => 3], $users);
 
-    Livewire::test(TeamIndex::class)
-        ->call('step', 1)->assertSet('player', 'bert')
-        ->call('step', 1)->assertSet('player', 'cor')
-        ->call('step', 1)->assertSet('player', 'anna')
-        ->call('step', -1)->assertSet('player', 'cor');
+    $component = Livewire::test(TeamIndex::class);
+
+    expect($component->instance()->players->pluck('username')->all())->toBe(['bert', 'anna', 'cor'])
+        ->and($component->instance()->currentPlayer->username)->toBe('bert');
 });

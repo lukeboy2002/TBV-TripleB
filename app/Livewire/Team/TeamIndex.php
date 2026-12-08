@@ -26,11 +26,8 @@ class TeamIndex extends Component
     #[Computed]
     public function players(): Collection
     {
-        return User::role('member')
-            ->notBanned()
-            ->with('profile')
-            ->orderBy('username')
-            ->get();
+        // Op volgorde van de stand over alle jaren, zoals in de zijbalk
+        return app(PlayerStatistics::class)->standings();
     }
 
     #[Computed]
@@ -64,23 +61,6 @@ class TeamIndex extends Component
         unset($this->currentPlayer, $this->statistics, $this->years);
     }
 
-    /**
-     * Naar de vorige (-1) of volgende (1) speler, rondgaand.
-     */
-    public function step(int $direction): void
-    {
-        $players = $this->players->values();
-
-        if ($players->isEmpty()) {
-            return;
-        }
-
-        $index = (int) $players->search(fn (User $user) => $user->is($this->currentPlayer));
-        $next = $players[($index + $direction + $players->count()) % $players->count()];
-
-        $this->selectPlayer($next->username);
-    }
-
     public function selectYear(?int $year): void
     {
         $this->year = $year;
@@ -90,7 +70,7 @@ class TeamIndex extends Component
     #[On('game-completed')]
     public function refreshStatistics(): void
     {
-        unset($this->statistics, $this->years);
+        unset($this->players, $this->currentPlayer, $this->statistics, $this->years);
     }
 
     /**

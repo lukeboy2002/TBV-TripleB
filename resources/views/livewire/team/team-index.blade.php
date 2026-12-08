@@ -9,44 +9,22 @@
             $stats = $this->statistics;
         @endphp
 
-        {{-- Spelerskeuze: vorige / keuzelijst / volgende --}}
-        <div class="mb-5 flex items-center gap-2">
-            <button type="button" wire:click="step(-1)" aria-label="Vorige speler"
-                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-700 bg-panel2 text-slate-200 hover:bg-slate-700">
-                <x-lucide-chevron-left class="h-5 w-5"/>
-            </button>
-
-            <div class="relative min-w-0 flex-1" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
-                <button type="button" @click="open = ! open"
-                        class="flex h-12 w-full items-center gap-3 rounded-2xl border border-slate-700 bg-panel2 px-2 pe-4 text-left hover:bg-slate-700">
-                    <img src="{{ $this->photoUrl($player) }}" alt="" class="h-8 w-8 shrink-0 rounded-full object-cover object-top">
-                    <span class="flex-1 truncate font-bold">{{ $player->username }}</span>
-                    <span class="text-xs text-muted tabular-nums">{{ $this->players->search(fn ($p) => $p->is($player)) + 1 }} / {{ $this->players->count() }}</span>
-                    <x-lucide-chevron-down class="h-4 w-4 text-muted transition" ::class="open && 'rotate-180'"/>
+        {{-- Spelerskeuze op mobiel: fotobalk (pt/pb zodat de ring om de gekozen foto niet wordt afgesneden) --}}
+        <nav class="-mx-4 mb-4 flex gap-3 overflow-x-auto px-4 pt-3 pb-3 lg:hidden" aria-label="Spelers">
+            @foreach ($this->players as $teamPlayer)
+                @php $isCurrent = $teamPlayer->is($player); @endphp
+                <button type="button" wire:key="strip-{{ $teamPlayer->id }}" wire:click="selectPlayer('{{ $teamPlayer->username }}')"
+                        class="flex w-16 shrink-0 flex-col items-center gap-1.5 text-xs font-semibold">
+                    <img src="{{ $this->photoUrl($teamPlayer) }}" alt="" loading="lazy"
+                         @class([
+                             'h-14 w-14 rounded-full object-cover object-top transition',
+                             'ring-3 ring-blue ring-offset-2 ring-offset-ink' => $isCurrent,
+                             'opacity-70' => ! $isCurrent,
+                         ])>
+                    <span @class(['w-full truncate text-center', 'text-blue' => $isCurrent, 'text-muted' => ! $isCurrent])>{{ $teamPlayer->username }}</span>
                 </button>
-
-                <div x-show="open" x-cloak x-transition.origin.top
-                     class="absolute inset-x-0 top-full z-20 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-slate-700 bg-panel p-1.5 shadow-xl shadow-black/40">
-                    @foreach ($this->players as $teamPlayer)
-                        <button type="button" wire:key="pick-{{ $teamPlayer->id }}"
-                                wire:click="selectPlayer('{{ $teamPlayer->username }}')" @click="open = false"
-                                @class([
-                                    'flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm font-semibold',
-                                    'bg-blue/15 text-blue' => $teamPlayer->is($player),
-                                    'text-slate-200 hover:bg-panel2' => ! $teamPlayer->is($player),
-                                ])>
-                            <img src="{{ $this->photoUrl($teamPlayer) }}" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded-full object-cover object-top">
-                            <span class="truncate">{{ $teamPlayer->username }}</span>
-                        </button>
-                    @endforeach
-                </div>
-            </div>
-
-            <button type="button" wire:click="step(1)" aria-label="Volgende speler"
-                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-700 bg-panel2 text-slate-200 hover:bg-slate-700">
-                <x-lucide-chevron-right class="h-5 w-5"/>
-            </button>
-        </div>
+            @endforeach
+        </nav>
 
         <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]" wire:loading.class="opacity-60">
             {{-- Hoofdkolom --}}
@@ -113,6 +91,25 @@
 
             {{-- Zijbalk --}}
             <aside class="space-y-4">
+                {{-- Spelerslijst op desktop, op volgorde van de stand --}}
+                <section class="hidden rounded-3xl border border-slate-700 bg-panel/90 p-2.5 lg:block" aria-label="Spelers">
+                    <h2 class="mx-2 mt-1.5 mb-2 font-bold">Spelers</h2>
+                    @foreach ($this->players as $teamPlayer)
+                        @php $isCurrent = $teamPlayer->is($player); @endphp
+                        <button type="button" wire:key="list-{{ $teamPlayer->id }}" wire:click="selectPlayer('{{ $teamPlayer->username }}')"
+                            @class([
+                                'flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left text-sm',
+                                'bg-blue/15 font-bold text-blue' => $isCurrent,
+                                'text-slate-200 hover:bg-panel2' => ! $isCurrent,
+                            ])>
+                            <span @class(['w-5 text-center font-black tabular-nums', 'text-blue' => $loop->index < 3, 'text-muted' => $loop->index >= 3])>{{ $loop->iteration }}</span>
+                            <img src="{{ $this->photoUrl($teamPlayer) }}" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded-full object-cover object-top">
+                            <span class="flex-1 truncate">{{ $teamPlayer->username }}</span>
+                            <b class="tabular-nums text-slate-100">{{ (int) $teamPlayer->completed_points }}</b>
+                        </button>
+                    @endforeach
+                </section>
+
                 @if ($this->years->count() > 1)
                     <div class="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap">
                         <button type="button" wire:click="selectYear(null)" @class(['shrink-0 rounded-full border px-4 py-2 text-sm font-semibold', 'border-blue bg-blue/15 text-blue' => $year === null, 'border-slate-700 bg-panel text-slate-300' => $year !== null])>Alles</button>
