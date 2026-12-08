@@ -7,7 +7,7 @@
         ['route' => 'team', 'active' => 'team', 'label' => __('Team'), 'icon' => 'users'],
         ['route' => 'games', 'active' => 'games', 'label' => 'Stand', 'icon' => 'trophy'],
         ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
-        ['route' => 'posts.index', 'active' => 'posts.*', 'label' => __('Blog'), 'icon' => 'newspaper'],
+        // Blog staat (voorlopig) niet in het menu; de pagina's en routes bestaan nog wel.
     ];
 
     if ($user?->hasAnyRole(['member', 'admin'])) {
@@ -92,16 +92,18 @@
     @php
         $tabs = [
             ['route' => 'home', 'active' => 'home', 'label' => __('Home'), 'icon' => 'house'],
-            ['route' => 'posts.index', 'active' => 'posts.*', 'label' => __('Blog'), 'icon' => 'newspaper'],
+            ['route' => 'team', 'active' => 'team', 'label' => __('Team'), 'icon' => 'users'],
             ['route' => 'games', 'active' => 'games', 'label' => 'Stand', 'primary' => true],
             ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
         ];
         $moreLinks = collect($mainLinks)->reject(fn ($link) => in_array($link['route'], array_column($tabs, 'route')));
         $moreActive = $moreLinks->contains(fn ($link) => request()->routeIs($link['active']));
+        // "Meer" alleen tonen als er iets in staat
+        $showMore = $moreLinks->isNotEmpty() || (! $user && Route::has('register'));
     @endphp
 
     <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-700 bg-ink/95 px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-        <div class="mx-auto grid max-w-md grid-cols-5 items-end">
+        <div @class(['mx-auto grid max-w-md items-end', 'grid-cols-5' => $showMore, 'grid-cols-4' => ! $showMore])>
             @foreach ($tabs as $tab)
                 @php $isActive = request()->routeIs($tab['active']); @endphp
                 @if ($tab['primary'] ?? false)
@@ -125,11 +127,13 @@
                 @endif
             @endforeach
 
+            @if ($showMore)
             <button type="button" @click="more = true"
                 @class(['flex flex-col items-center gap-1 text-xs', 'text-blue' => $moreActive, 'text-muted hover:text-slate-200' => ! $moreActive])>
                 <x-lucide-ellipsis class="h-6 w-6"/>
                 <span>{{ __('More') }}</span>
             </button>
+            @endif
         </div>
     </nav>
 

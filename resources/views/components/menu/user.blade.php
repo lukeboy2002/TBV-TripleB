@@ -48,11 +48,7 @@
     </x-dropdown-link>
 @endcan
 
-@can('create:post')
-    <x-dropdown-link href="{{ route('post.create') }}">
-        {{ __('Create Post') }}
-    </x-dropdown-link>
-@endcan
+{{-- 'Create Post' staat (voorlopig) niet in het menu, net als de blog --}}
 
 @can('create:event')
     <x-dropdown-link href="{{ route('events.create') }}">
