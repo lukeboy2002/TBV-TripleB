@@ -38,10 +38,13 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
-        // Prevent banned users from logging in and redirect them to a dedicated page
+        // Inloggen met gebruikersnaam of e-mailadres, net als in de app.
+        // Geblokkeerde gebruikers gaan naar een aparte pagina.
         Fortify::authenticateUsing(function (Request $request) {
             $loginField = Fortify::username();
-            $user = User::where($loginField, $request->input($loginField))->first();
+            $loginName = trim((string) $request->input($loginField));
+            $column = str_contains($loginName, '@') ? 'email' : 'username';
+            $user = User::where($column, $loginName)->first();
 
             if ($user && Hash::check($request->input('password'), $user->password)) {
                 if ($user->is_banned) {
