@@ -41,8 +41,6 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <livewire:language-switcher/>
-
                 @auth
                     <x-dropdown align="right" width="60">
                         <x-slot name="trigger">

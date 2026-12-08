@@ -3,7 +3,6 @@
 use App\Http\Middleware\EnsureApiPlayer;
 use App\Http\Middleware\hasInvitation;
 use App\Http\Middleware\RejectBanned;
-use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -24,13 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
             'hasInvitation' => hasInvitation::class,
-            'setLocale' => SetLocale::class,
             'rejectBanned' => RejectBanned::class,
             'api.player' => EnsureApiPlayer::class,
         ]);
 
-        // Apply locale middleware to all web routes
-        $middleware->appendToGroup('web', SetLocale::class);
         // Globally reject banned users across web routes
         $middleware->appendToGroup('web', RejectBanned::class);
     })
