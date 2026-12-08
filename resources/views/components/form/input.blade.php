@@ -4,14 +4,14 @@
 ])
 
 <div class="relative w-full">
-    <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+    <div class="absolute inset-y-0 start-0 flex items-center ps-4 pointer-events-none">
         @if ($icon)
             @php
                 $componentName = 'lucide-' . $icon;
             @endphp
-            <x-dynamic-component :component="$componentName" class="w-5 h-5 text-primary-muted"/>
+            <x-dynamic-component :component="$componentName" class="h-5 w-5 text-muted"/>
         @endif
     </div>
     <input {{ $disabled ? 'disabled' : '' }}
-            {!! $attributes->merge(['class' => 'bg-transparent text-sm text-primary-muted placeholder-primary-muted rounded-lg block w-full ' . ($icon ? 'ps-10' : 'ps-3.5') . ' p-2.5 border border-secondary/30 focus:border-secondary focus:outline-none focus:ring-0']) !!} />
+            {!! $attributes->merge(['class' => 'block w-full rounded-2xl border border-slate-700 bg-panel2 py-3 text-slate-100 placeholder:text-muted focus:border-blue focus:outline-none focus:ring-0 [color-scheme:dark] ' . ($icon ? 'ps-11 pe-4' : 'px-4')]) !!} />
 </div>

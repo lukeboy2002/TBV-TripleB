@@ -22,7 +22,7 @@
                         <div id="editor"
                              data-initial="{{ $this->body ?? '' }}"
                              data-upload-url="{{ route('editor.uploads.images') }}"
-                             class="block w-full px-0 text-sm text-gray-800 bg-white border-0 dark:bg-gray-800 focus:ring-0 dark:text-white dark:placeholder-gray-400"></div>
+                             class="block w-full px-0 text-sm text-slate-100 bg-panel border-0 dark:bg-panel2 focus:ring-0 dark:text-white dark:placeholder-muted"></div>
                     </x-tiptapeditor.editor>
                 </div>
                 <input id="body" name="body" type="hidden" wire:model.defer="body">

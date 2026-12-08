@@ -11,7 +11,7 @@
                 <x-heading.side>Add Permissions</x-heading.side>
                 <div class="flex flex-wrap gap-4">
                     @foreach($allPermissions as $permission)
-                        <label class="flex items-center text-primary space-x-2 p-2 border border-secondary/30 rounded-lg cursor-pointer hover:bg-background-hover hover:text-secondary hover:border-secondary">
+                        <label class="flex items-center text-primary space-x-2 p-2 border border-slate-700 rounded-lg cursor-pointer hover:bg-background-hover hover:text-secondary hover:border-secondary">
                             <x-form.checkbox
                                     type="checkbox"
                                     wire:model="selectedPermissions"

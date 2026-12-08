@@ -21,7 +21,7 @@
                                 <div id="editor"
                                      data-initial="{{ $this->body ?? '' }}"
                                      data-upload-url="{{ route('editor.uploads.images') }}"
-                                     class="block w-full px-0 text-sm text-gray-800 bg-white border-0 dark:bg-gray-800 focus:ring-0 dark:text-white dark:placeholder-gray-400"></div>
+                                     class="block w-full px-0 text-sm text-slate-100 bg-panel border-0 dark:bg-panel2 focus:ring-0 dark:text-white dark:placeholder-muted"></div>
                             </x-tiptapeditor.editor>
                         </div>
                         <input id="body" name="body" type="hidden" wire:model.defer="body">
@@ -78,7 +78,7 @@
                         {{--                        Hover overlay with upload label--}}
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                             <x-form.label for="image_path"
-                                          class="cursor-pointer bg-background/80 text-primary hover:bg-secondary hover:text-white px-4 py-2 rounded-lg">
+                                          class="cursor-pointer bg-background/80 text-primary hover:bg-secondary hover:text-white px-4 py-2 rounded-3xl">
                                 <span>{{ __('Upload image') }}</span>
                                 <input type="file"
                                        id="image_path"
@@ -90,7 +90,7 @@
                             </x-form.label>
                         </div>
 
-                        <div class="absolute inset-0 flex items-center justify-center bg-background/90 text-white text-sm rounded-lg"
+                        <div class="absolute inset-0 flex items-center justify-center bg-background/90 text-white text-sm rounded-3xl"
                              wire:loading.flex
                              wire:target="image_path">
                             <div class="flex h-[20rem] md:h-[40rem] items-center justify-center">
@@ -114,7 +114,7 @@
                 <x-card.side>
                     <x-slot name="header">Tags</x-slot>
                     <x-form.input type="text" wire:model.lazy="tags" placeholder="Tags"/>
-                    <small class="text-gray-500">{{ __('Add multiple tags using commas.') }}</small>
+                    <small class="text-muted">{{ __('Add multiple tags using commas.') }}</small>
                 </x-card.side>
             </aside>
         </div>

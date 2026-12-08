@@ -12,7 +12,7 @@
                 <div class="max-w-sm">
                     <label class="block text-sm text-primary mb-1">Role</label>
                     <select wire:model="selectedRole"
-                            class="w-full rounded-md border border-secondary/30 bg-background px-3 py-2 text-primary focus:outline-none focus:ring-2 focus:ring-secondary">
+                            class="w-full rounded-md border border-slate-700 bg-background px-3 py-2 text-primary focus:outline-none focus:ring-2 focus:ring-secondary">
                         @foreach($availableRoles as $roleName)
                             <option value="{{ $roleName }}">{{ ucfirst($roleName) }}</option>
                         @endforeach
@@ -27,7 +27,7 @@
             <form wire:submit.prevent="updatePermissions">
                 <div class="flex flex-wrap gap-4">
                     @foreach($allPermissions as $permission)
-                        <label class="flex items-center text-primary space-x-2 p-2 border border-secondary/30 rounded-lg cursor-pointer hover:bg-background-hover hover:text-secondary hover:border-secondary">
+                        <label class="flex items-center text-primary space-x-2 p-2 border border-slate-700 rounded-lg cursor-pointer hover:bg-background-hover hover:text-secondary hover:border-secondary">
                             <x-form.checkbox
                                     type="checkbox"
                                     wire:model="selectedPermissions"

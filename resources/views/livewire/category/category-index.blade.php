@@ -2,7 +2,7 @@
     <x-heading.sub>All Categories</x-heading.sub>
     <x-card.default>
         <div class="relative overflow-x-auto shadow-md rounded-lg">
-            <table class="w-full text-sm text-left rtl:text-right text-primary-muted border border-secondary/30">
+            <table class="w-full text-sm text-left rtl:text-right text-primary-muted border border-slate-700">
                 <thead class="text-xs text-primary bg-background-hover">
                 <tr>
                     @include('livewire.components.sortable-th',[
@@ -22,7 +22,7 @@
                 </thead>
                 <tbody>
                 @foreach($categories as $category)
-                    <tr wire:key="{{$category->id}}" class="bg-transparent border-b border-secondary/30 ">
+                    <tr wire:key="{{$category->id}}" class="bg-transparent border-b border-slate-700 ">
                         <td class="px-6 py-4 font-medium whitespace-nowrap">
                             <x-badge.category :color="$category->color" class="rounded-l-lg">
                                 {{ $category->name }}

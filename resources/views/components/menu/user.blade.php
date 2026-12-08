@@ -9,7 +9,7 @@
 @endphp
 
 @if($showMenuBorders)
-    <div class="border-t border-secondary/30 my-2"></div>
+    <div class="my-2 border-t border-slate-700"></div>
 @endif
 @role('admin')
 <x-dropdown-link
@@ -61,5 +61,5 @@
 @endcan
 
 @if($showMenuBorders)
-    <div class="border-t border-secondary/30 my-2"></div>
+    <div class="my-2 border-t border-slate-700"></div>
 @endif

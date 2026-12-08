@@ -16,7 +16,7 @@
             <textarea x-ref="input" wire:model="comment" @click="focused = true"
                       id="comment"
                       name="comment"
-                      class="bg-transparent text-sm text-primary-muted placeholder-primary-muted rounded-lg block w-full p-2.5 border border-secondary/30 focus:border-secondary focus:outline-none focus:ring-0"
+                      class="bg-transparent text-sm text-primary-muted placeholder-primary-muted rounded-lg block w-full p-2.5 border border-slate-700 focus:border-secondary focus:outline-none focus:ring-0"
                       :rows="isEdit || focused ? '2' : '1'"
                       placeholder="{{ __('Leave a comment') }}"
                       required

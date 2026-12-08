@@ -1,4 +1,4 @@
-<section class="antialiased [&:not(:last-child)]:border-b border-secondary/30">
+<section class="antialiased [&:not(:last-child)]:border-b border-slate-700">
     <div class="max-w-7xl mx-auto">
         <article class="px-6 py-3">
             <header class="flex justify-between items-center mb-2">
@@ -69,9 +69,9 @@
 
                 <!-- Main modal -->
                 <div class="flex justify-between items-center h-screen max-w-md mx-auto">
-                    <div class="bg-background border border-secondary/30 relative rounded-lg shadow-sm w-full">
+                    <div class="bg-background border border-slate-700 relative rounded-3xl shadow-sm w-full">
                         <!-- Modal header -->
-                        <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-secondary/30">
+                        <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-slate-700">
                             <h3 class="text-xl font-semibold text-secondary font-secondary">
                                 {{ __('Delete Comment') }}
                             </h3>

@@ -20,7 +20,7 @@
                                 <div id="editor"
                                      data-initial="{{ $this->body ?? '' }}"
                                      data-upload-url="{{ route('editor.uploads.images') }}"
-                                     class="block w-full px-0 text-sm text-gray-800 bg-white border-0 dark:bg-gray-800 focus:ring-0 dark:text-white dark:placeholder-gray-400"></div>
+                                     class="block w-full px-0 text-sm text-slate-100 bg-panel border-0 dark:bg-panel2 focus:ring-0 dark:text-white dark:placeholder-muted"></div>
                             </x-tiptapeditor.editor>
                         </div>
                         <input id="body" name="body" type="hidden" wire:model.defer="body">
@@ -41,8 +41,8 @@
                                        checked
                                 >
                                 <div
-                                    class="relative w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500"></div>
-                                <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300">Spotlight</span>
+                                    class="relative w-11 h-6 bg-slate-700 rounded-full peer dark:bg-slate-700 peer-focus:ring-4 peer-focus:ring-sky-300 dark:peer-focus:ring-sky-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-700 peer-checked:bg-sky-500 dark:peer-checked:bg-sky-500"></div>
+                                <span class="ml-3 text-sm font-medium text-slate-100 dark:text-slate-300">Spotlight</span>
                             </label>
                         </div>
                         <div class="flex items-center gap-3 mt-3 md:mt-0">
@@ -71,7 +71,7 @@
                         <div
                             class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                             <x-form.label for="featured_image"
-                                          class="cursor-pointer bg-background/80 text-primary hover:bg-secondary hover:text-white px-4 py-2 rounded-lg">
+                                          class="cursor-pointer bg-background/80 text-primary hover:bg-secondary hover:text-white px-4 py-2 rounded-3xl">
                                 <span>Upload image</span>
                                 <input type="file"
                                        id="featured_image"
@@ -85,7 +85,7 @@
 
                         {{-- Uploading state indicator (optional) --}}
                         <div
-                            class="absolute inset-0 flex items-center justify-center bg-background/90 text-white text-sm rounded-lg"
+                            class="absolute inset-0 flex items-center justify-center bg-background/90 text-white text-sm rounded-3xl"
                             wire:loading.flex
                             wire:target="featured_image">
                             <div class="flex h-[20rem] md:h-[40rem] items-center justify-center">
@@ -120,7 +120,7 @@
                 <x-card.side>
                     <x-slot name="header">Tags</x-slot>
                     <x-form.input type="text" wire:model.lazy="tags" placeholder="Tags"/>
-                    <small class="text-gray-500">{{ __('Add multiple tags using commas.') }}</small>
+                    <small class="text-muted">{{ __('Add multiple tags using commas.') }}</small>
                 </x-card.side>
 
             </aside>

@@ -26,7 +26,7 @@
 
                 <!-- Preview section -->
                 <div class="mt-4">
-                    <div class="border border-secondary/30 rounded p-3 flex flex-col gap-2 bg-background-hover">
+                    <div class="border border-slate-700 rounded p-3 flex flex-col gap-2 bg-background-hover">
                         <div class="flex items-center gap-2 flex-wrap">
                             <x-badge.category :color="$color" :active="true" class="rounded-l-lg">
                                 {{ $name !== '' ? $name : __('Category') }}
@@ -39,7 +39,7 @@
             <div>
                 <x-form.label for="description" value="{{ __('Description') }}"/>
                 <textarea wire:model.defer="description"
-                          class="bg-transparent text-sm text-primary-muted placeholder-primary-muted rounded-lg block w-full p-2.5 border border-secondary/30 focus:border-secondary focus:outline-none focus:ring-0"
+                          class="bg-transparent text-sm text-primary-muted placeholder-primary-muted rounded-lg block w-full p-2.5 border border-slate-700 focus:border-secondary focus:outline-none focus:ring-0"
                           rows="3"
                           placeholder="{{ __('Optional description...') }}"></textarea>
             </div>

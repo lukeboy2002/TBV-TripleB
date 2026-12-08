@@ -1,6 +1,6 @@
 <div class="mx-auto flex max-w-7xl flex-wrap">
     <div wire:loading
-         class="rounded-lg absolute inset-0 flex items-center justify-center bg-background/90 z-10">
+         class="rounded-3xl absolute inset-0 flex items-center justify-center bg-background/90 z-10">
         <div class="flex h-[20rem] md:h-[40rem] items-center justify-center">
 
             <svg class="animate-spin h-12 w-12 text-secondary"

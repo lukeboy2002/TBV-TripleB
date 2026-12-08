@@ -1,139 +1,175 @@
-<div>
-    <nav class="w-full bg-background/80 py-3 px-4 h-[6.5rem] border-b border-secondary/30">
-        <div class="flex justify-between items-center max-w-screen-2xl mx-auto">
-            <div class="flex justify-start items-center">
-                <!-- Hamburger menu-->
-                <button type="button"
-                        class="lg:hidden flex items-center bg-background rounded-full h-10 w-10 justify-center text-primary z-50"
-                        data-drawer-target="drawer-navigation"
-                        data-drawer-toggle="drawer-navigation"
-                        aria-controls="drawer-navigation">
-                    <span class="sr-only">Open menu</span>
-                    <x-lucide-align-left class="w-8 h-8"/>
-                </button>
-                <x-logo.logo/>
-                <!-- Desktop menu -->
-                <div class="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1 ml-6">
-                    <div class="flex flex-col mt-4 space-x-6 text-sm font-medium lg:flex-row xl:space-x-8 lg:mt-0">
-                        <x-menu.main/>
-                    </div>
-                </div>
-            </div>
-            <div class="flex items-center gap-2 lg:order-2">
+@php
+    $user = auth()->user();
+
+    // Hoofdmenu (desktop in de kopbalk, mobiel in de onderbalk / "Meer")
+    $mainLinks = [
+        ['route' => 'home', 'active' => 'home', 'label' => __('Home'), 'icon' => 'house'],
+        ['route' => 'team', 'active' => 'team', 'label' => __('Team'), 'icon' => 'users'],
+        ['route' => 'games', 'active' => 'games', 'label' => __('Games'), 'icon' => 'trophy'],
+        ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
+        ['route' => 'posts.index', 'active' => 'posts.*', 'label' => __('Blog'), 'icon' => 'newspaper'],
+    ];
+
+    if ($user?->hasAnyRole(['member', 'admin'])) {
+        $mainLinks[] = ['route' => 'events.index', 'active' => 'events.*', 'label' => __('Events'), 'icon' => 'calendar-days'];
+    }
+@endphp
+
+<div x-data="{ more: false }" @keydown.escape.window="more = false">
+    {{-- Kopbalk --}}
+    <header class="sticky top-0 z-30 border-b border-slate-700 bg-ink/95 backdrop-blur">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 lg:px-6">
+            <a href="{{ route('home') }}" wire:navigate class="flex shrink-0 items-center gap-3">
+                <x-logo.icon/>
+                <span class="text-xl font-extrabold tracking-tight">{{ config('app.name') }}</span>
+            </a>
+
+            {{-- Desktopmenu --}}
+            <nav class="hidden items-center gap-1 lg:flex">
+                @foreach ($mainLinks as $link)
+                    @php($isActive = request()->routeIs($link['active']))
+                    <a href="{{ route($link['route']) }}" wire:navigate
+                        @class([
+                            'flex items-center gap-2 rounded-2xl px-3 py-2 text-sm font-semibold transition',
+                            'bg-blue/15 text-blue' => $isActive,
+                            'text-muted hover:bg-panel2 hover:text-slate-100' => ! $isActive,
+                        ])>
+                        <x-dynamic-component :component="'lucide-' . $link['icon']" class="h-4 w-4"/>
+                        {{ $link['label'] }}
+                    </a>
+                @endforeach
+            </nav>
+
+            <div class="flex items-center gap-2">
                 <livewire:language-switcher/>
-                <x-apperance.toggle/>
-                @if (Route::has('login'))
-                    @auth
-                        <x-lucide-minus class="w-auto h-8 rotate-90 text-secondary/30 "/>
-                        <x-dropdown align="right" width="48">
-                            <x-slot name="trigger">
-                                @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
-                                    <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-hidden focus:border-gray-300 transition">
-                                        <img class="w-10 h-10 rounded-full object-cover aspect-square shrink-0"
-                                             src="{{ Auth::user()->profile_photo_url }}"
-                                             alt="{{ Auth::user()->username }}"/>
-                                    </button>
-                                @else
-                                    <span class="inline-flex rounded-md">
-                                    <button type="button"
-                                            class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-hidden focus:bg-gray-50 dark:focus:bg-gray-700 active:bg-gray-50 dark:active:bg-gray-700 transition ease-in-out duration-150">
-                                        {{ Auth::user()->username }}
 
-                                        <svg class="ms-2 -me-0.5 size-4" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
-                                        </svg>
-                                    </button>
-                                </span>
-                                @endif
-                            </x-slot>
+                @auth
+                    <x-dropdown align="right" width="60">
+                        <x-slot name="trigger">
+                            <button type="button" aria-label="{{ __('Manage Account') }}"
+                                    class="flex rounded-full focus:outline-none focus:ring-2 focus:ring-blue">
+                                <img class="h-11 w-11 shrink-0 rounded-full border border-slate-700 object-cover"
+                                     src="{{ $user->profile_photo_url }}"
+                                     alt="{{ $user->username }}"/>
+                            </button>
+                        </x-slot>
 
-                            <x-slot name="content">
-                                <!-- Account Management -->
-                                <div class="block px-4 py-2 text-xs text-primary-muted">
-                                    {{ __('Manage Account') }}
-                                </div>
+                        <x-slot name="content">
+                            <div class="px-4 pt-3 pb-2">
+                                <div class="font-bold">{{ $user->username }}</div>
+                                <div class="text-xs text-muted">{{ __('Manage Account') }}</div>
+                            </div>
 
-                                <x-dropdown-link
-                                        href="{{ route('profile.show') }}">
-                                    {{ __('Profile') }}
+                            <x-dropdown-link href="{{ route('profile.show') }}">
+                                {{ __('Profile') }}
+                            </x-dropdown-link>
+
+                            <x-menu.user/>
+
+                            <form method="POST" action="{{ route('logout') }}" x-data>
+                                @csrf
+                                <x-dropdown-link href="{{ route('logout') }}" @click.prevent="$root.submit();">
+                                    {{ __('Log Out') }}
                                 </x-dropdown-link>
-
-
-                                <x-menu.user/>
-
-
-                                <!-- Authentication -->
-                                <form method="POST" action="{{ route('logout') }}" x-data>
-                                    @csrf
-
-                                    <x-dropdown-link href="{{ route('logout') }}"
-                                                     @click.prevent="$root.submit();">
-                                        {{ __('Log Out') }}
-                                    </x-dropdown-link>
-                                </form>
-                            </x-slot>
-                        </x-dropdown>
-                    @else
-                        <div>
-                            <x-link.navigation href="{{ route('login') }}"
-                                               icon="key-round"
-                                               data-popover-target="tooltip-login">
-                            </x-link.navigation>
-
-                            <div id="tooltip-login" role="tooltip"
-                                 class="absolute z-50 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-lg shadow-xs opacity-0 tooltip">
-                                Login
-                                <div class="tooltip-arrow" data-popper-arrow></div>
-                            </div>
-                        </div>
-
-                        @if (Route::has('register'))
-                            <div>
-                                <x-link.navigation href="{{ route('register') }}"
-                                                   icon="user-plus"
-                                                   data-popover-target="tooltip-register">
-                                </x-link.navigation>
-
-                                <div id="tooltip-register" role="tooltip"
-                                     class="absolute z-50 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-lg shadow-xs opacity-0 tooltip">
-                                    Register
-                                    <div class="tooltip-arrow" data-popper-arrow></div>
-                                </div>
-                            </div>
-
-                        @endif
-                    @endauth
-                @endif
+                            </form>
+                        </x-slot>
+                    </x-dropdown>
+                @else
+                    <a href="{{ route('login') }}" wire:navigate
+                       class="rounded-2xl bg-blue px-4 py-2.5 text-sm font-bold shadow-lg shadow-blue/20 hover:bg-sky-400">
+                        {{ __('Login') }}
+                    </a>
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" wire:navigate aria-label="{{ __('Register') }}" title="{{ __('Register') }}"
+                           class="hidden rounded-2xl bg-panel2 p-3 text-slate-300 hover:bg-slate-700 sm:flex">
+                            <x-lucide-user-plus class="h-5 w-5"/>
+                        </a>
+                    @endif
+                @endauth
             </div>
+        </div>
+    </header>
+
+    {{-- Onderbalk op mobiel, zoals in de app --}}
+    @php
+        $tabs = [
+            ['route' => 'home', 'active' => 'home', 'label' => __('Home'), 'icon' => 'house'],
+            ['route' => 'posts.index', 'active' => 'posts.*', 'label' => __('Blog'), 'icon' => 'newspaper'],
+            ['route' => 'games', 'active' => 'games', 'label' => __('Games'), 'primary' => true],
+            ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
+        ];
+        $moreLinks = collect($mainLinks)->reject(fn ($link) => in_array($link['route'], array_column($tabs, 'route')));
+        $moreActive = $moreLinks->contains(fn ($link) => request()->routeIs($link['active']));
+    @endphp
+
+    <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-700 bg-ink/95 px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div class="mx-auto grid max-w-md grid-cols-5 items-end">
+            @foreach ($tabs as $tab)
+                @php($isActive = request()->routeIs($tab['active']))
+                @if ($tab['primary'] ?? false)
+                    <a href="{{ route($tab['route']) }}" wire:navigate
+                       class="flex flex-col items-center gap-1 text-xs font-semibold {{ $isActive ? 'text-blue' : 'text-slate-200' }}">
+                        <span @class([
+                            '-mt-9 flex h-16 w-16 items-center justify-center rounded-full border-4 border-ink shadow-xl transition active:scale-95',
+                            'bg-blue shadow-blue/40' => $isActive,
+                            'bg-gradient-to-br from-white via-slate-300 to-slate-700 shadow-black/40' => ! $isActive,
+                        ])>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-black text-slate-900">8</span>
+                        </span>
+                        <span>{{ $tab['label'] }}</span>
+                    </a>
+                @else
+                    <a href="{{ route($tab['route']) }}" wire:navigate
+                        @class(['flex flex-col items-center gap-1 text-xs', 'text-blue' => $isActive, 'text-muted hover:text-slate-200' => ! $isActive])>
+                        <x-dynamic-component :component="'lucide-' . $tab['icon']" class="h-6 w-6"/>
+                        <span>{{ $tab['label'] }}</span>
+                    </a>
+                @endif
+            @endforeach
+
+            <button type="button" @click="more = true"
+                @class(['flex flex-col items-center gap-1 text-xs', 'text-blue' => $moreActive, 'text-muted hover:text-slate-200' => ! $moreActive])>
+                <x-lucide-ellipsis class="h-6 w-6"/>
+                <span>{{ __('More') }}</span>
+            </button>
         </div>
     </nav>
 
-    <!-- Drawer component -->
-    <div id="drawer-navigation"
-         class="fixed top-0 left-0 z-[100] h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-background/95 w-80 lg:hidden"
-         tabindex="-1"
-         aria-labelledby="drawer-navigation-label"
-         data-drawer-backdrop="false"
-         data-drawer-body-scrolling="true"
-         aria-hidden="true">
-        <x-logo.logo/>
-        <button type="button"
-                data-drawer-hide="drawer-navigation"
-                aria-controls="drawer-navigation"
-                class="text-secondary bg-transparent hover:bg-accent hover:text-accent-foreground rounded-lg text-sm p-1.5 absolute top-2.5 right-2.5 inline-flex items-center">
-            <svg aria-hidden="true" class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"
-                 xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd"
-                      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                      clip-rule="evenodd"></path>
-            </svg>
-            <span class="sr-only">close menu</span>
-        </button>
-        <div class="py-4 overflow-y-auto">
-            <div class="flex flex-col gap-4 font-medium">
-                <x-menu.main/>
+    {{-- "Meer"-paneel op mobiel --}}
+    <div x-show="more" x-cloak class="fixed inset-0 z-40 lg:hidden">
+        <div class="absolute inset-0 bg-black/60" @click="more = false" x-transition.opacity></div>
+        <div x-show="more"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="translate-y-full"
+             x-transition:enter-end="translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="translate-y-0"
+             x-transition:leave-end="translate-y-full"
+             class="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border-t border-slate-700 bg-panel px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-600"></div>
+            <div class="grid gap-2">
+                @foreach ($moreLinks as $link)
+                    @php($isActive = request()->routeIs($link['active']))
+                    <a href="{{ route($link['route']) }}" wire:navigate @click="more = false"
+                        @class([
+                            'flex items-center gap-3 rounded-2xl px-4 py-3 font-semibold',
+                            'bg-blue/15 text-blue' => $isActive,
+                            'bg-panel2 text-slate-100 hover:bg-slate-700' => ! $isActive,
+                        ])>
+                        <x-dynamic-component :component="'lucide-' . $link['icon']" class="h-5 w-5"/>
+                        {{ $link['label'] }}
+                    </a>
+                @endforeach
+
+                @guest
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" wire:navigate
+                           class="flex items-center gap-3 rounded-2xl bg-panel2 px-4 py-3 font-semibold hover:bg-slate-700">
+                            <x-lucide-user-plus class="h-5 w-5"/>
+                            {{ __('Register') }}
+                        </a>
+                    @endif
+                @endguest
             </div>
         </div>
     </div>

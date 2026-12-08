@@ -1,4 +1,4 @@
-<div class="flex flex-col">
+<div class="contents">
     @role('admin')
     <x-link.admin href="{{ route('roles.index') }}"
                   :active="request()->routeIs('roles.*')"
@@ -44,4 +44,3 @@
         {{ __('Create Event') }}
     </x-link.admin>
 </div>
-

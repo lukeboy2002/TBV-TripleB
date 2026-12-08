@@ -1,11 +1,11 @@
 <div class="relative inline-block text-left">
     <x-dropdown align="right" width="48">
         <x-slot name="trigger">
-            <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-hidden focus:border-none transition">
+            <button class="flex items-center rounded-2xl bg-panel2 px-3 py-2.5 text-sm font-semibold hover:bg-slate-700 focus:outline-none">
                 @if($locale === 'nl')
-                    🇳🇱 <span class="ml-2 uppercase text-primary">NL</span>
+                    🇳🇱 <span class="ml-1.5 uppercase text-slate-200">NL</span>
                 @else
-                    🇬🇧 <span class="ml-2 uppercase text-primary">EN</span>
+                    🇬🇧 <span class="ml-1.5 uppercase text-slate-200">EN</span>
                 @endif
             </button>
         </x-slot>
@@ -13,11 +13,11 @@
         <x-slot name="content">
             <div class="py-1">
                 <button wire:click="switchLanguage('nl')"
-                        class="block w-full px-4 py-2 text-start text-sm leading-5 text-primary hover:bg-background-hover hover:text-secondary focus:outline-hidden focus:bg-background-hover focus:text-secondary transition duration-150 ease-in-out">
+                        class="block w-full px-4 py-2.5 text-start text-sm font-medium text-slate-200 transition hover:bg-panel2 hover:text-blue focus:bg-panel2 focus:text-blue focus:outline-none">
                     🇳🇱 <span class="ml-2">Nederlands</span>
                 </button>
                 <button wire:click="switchLanguage('en')"
-                        class="block w-full px-4 py-2 text-start text-sm leading-5 text-primary hover:bg-background-hover hover:text-secondary focus:outline-hidden focus:bg-background-hover focus:text-secondary transition duration-150 ease-in-out">
+                        class="block w-full px-4 py-2.5 text-start text-sm font-medium text-slate-200 transition hover:bg-panel2 hover:text-blue focus:bg-panel2 focus:text-blue focus:outline-none">
                     🇬🇧 <span class="ml-2">English</span>
                 </button>
             </div>

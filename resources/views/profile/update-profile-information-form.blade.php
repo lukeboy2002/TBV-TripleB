@@ -81,7 +81,7 @@
                     {{ __('Your email address is unverified.') }}
 
                     <button type="button"
-                            class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                            class="underline text-sm text-muted hover:text-slate-100 rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                             wire:click.prevent="sendEmailVerification">
                         {{ __('Click here to resend the verification email.') }}
                     </button>

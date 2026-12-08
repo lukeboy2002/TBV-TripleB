@@ -27,7 +27,7 @@
                     </div>
                 </x-card.default>
 
-                <div class="bg-background-hover rounded-lg shadow p-6 my-6">
+                <div class="pool-felt my-6 rounded-3xl border border-slate-700 p-6 shadow-xl">
                     <h3 class="text-2xl font-semibold font-secondary mb-4">🏆 De spanning stijgt…</h3>
                     <p class="mb-2">
                         De eerste die van z’n dubbeltjes af is, wint onze <strong>felbegeerde beker</strong>.

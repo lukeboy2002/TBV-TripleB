@@ -1,6 +1,4 @@
-<a wire:navigate {{ $attributes->merge(['class' => 'flex']) }}>
+<a href="{{ route('home') }}" wire:navigate {{ $attributes->merge(['class' => 'flex items-center gap-3']) }}>
     <x-logo.icon/>
-    <span class="self-center flex text-2xl font-black whitespace-nowrap text-secondary font-secondary">
-        {{ config('app.name') }}
-    </span>
+    <span class="text-xl font-extrabold tracking-tight">{{ config('app.name') }}</span>
 </a>

@@ -1,28 +1,11 @@
 @props(['title' => ''])
-        <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark bg-ink">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <title>{{ $title }} - {{ config('app.name', 'Laravel') }}</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.bunny.net/css?family=montserrat:100,200,300,400,500,600,700,800,900&display=swap"
-          rel="stylesheet"/>
-
-    <!-- Scripts -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <!-- Styles -->
-    @livewireStyles
-    @stack('styles')
+    @include('layouts.partials.head', ['title' => $title])
 </head>
-<body class="font-sans antialiased bg-background">
-<div class="h-dvh min-h-screen">
+<body class="min-h-screen bg-ink font-sans text-slate-100 antialiased">
+<div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-10">
     {{ $slot }}
 </div>
 

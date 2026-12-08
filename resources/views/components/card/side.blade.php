@@ -1,21 +1,17 @@
-<div {{ $attributes->merge(['class' =>"w-full"]) }}>
+<section {{ $attributes->merge(['class' => 'w-full overflow-hidden rounded-3xl border border-slate-700 bg-panel/90']) }}>
     @if (isset($header))
-        <div class="px-2 rounded-t-lg bg-background">
+        <div class="px-4 pt-4">
             <x-heading.side>{{ $header }}</x-heading.side>
         </div>
     @endif
-    @if (isset($footer))
-        <main class="bg-background-hover py-4 px-4">
-            {{ $slot }}
-        </main>
 
-        <div class="p-2 rounded-b-lg bg-background">
+    <div class="px-4 pb-4 {{ isset($header) ? '' : 'pt-4' }}">
+        {{ $slot }}
+    </div>
+
+    @if (isset($footer))
+        <div class="border-t border-slate-700 px-4 py-3">
             {{ $footer }}
         </div>
-    @else
-        <main class="bg-background-hover rounded-b-lg py-4 px-4">
-            {{ $slot }}
-        </main>
     @endif
-</div>
-
+</section>

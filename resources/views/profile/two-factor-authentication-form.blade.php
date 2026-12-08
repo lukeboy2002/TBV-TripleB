@@ -51,7 +51,7 @@
                     </p>
                 </div>
 
-                <div class="mt-4 p-2 inline-block bg-white">
+                <div class="mt-4 p-2 inline-block bg-panel">
                     {!! $this->user->twoFactorQrCodeSvg() !!}
                 </div>
 
