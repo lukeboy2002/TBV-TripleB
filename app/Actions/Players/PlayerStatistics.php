@@ -77,17 +77,18 @@ class PlayerStatistics
     }
 
     /**
-     * Alle spelers op volgorde van de stand (meeste punten eerst, dan op naam),
-     * met completed_points en completed_played. Spelers zonder wedstrijden staan achteraan.
+     * Alle spelers op volgorde van de stand (standaard meeste punten eerst, dan op naam),
+     * met de completed_*-totalen. Spelers zonder wedstrijden staan bij punten achteraan.
+     * $sortBy is een van de completed_*-kolommen.
      *
      * @return Collection<int, User>
      */
-    public function standings(?int $year = null): Collection
+    public function standings(?int $year = null, string $sortBy = 'completed_points'): Collection
     {
         return $this->withGameStats(User::role('member')->notBanned()->with('profile'), $year)
             ->get()
             ->sortBy([
-                fn (User $a, User $b) => (int) $b->completed_points <=> (int) $a->completed_points,
+                fn (User $a, User $b) => (float) $b->{$sortBy} <=> (float) $a->{$sortBy},
                 fn (User $a, User $b) => strcasecmp($a->username, $b->username),
             ])
             ->values();

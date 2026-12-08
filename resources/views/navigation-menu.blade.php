@@ -5,7 +5,7 @@
     $mainLinks = [
         ['route' => 'home', 'active' => 'home', 'label' => __('Home'), 'icon' => 'house'],
         ['route' => 'team', 'active' => 'team', 'label' => __('Team'), 'icon' => 'users'],
-        ['route' => 'games', 'active' => 'games', 'label' => __('Games'), 'icon' => 'trophy'],
+        ['route' => 'games', 'active' => 'games', 'label' => 'Stand', 'icon' => 'trophy'],
         ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
         ['route' => 'posts.index', 'active' => 'posts.*', 'label' => __('Blog'), 'icon' => 'newspaper'],
     ];
@@ -93,7 +93,7 @@
         $tabs = [
             ['route' => 'home', 'active' => 'home', 'label' => __('Home'), 'icon' => 'house'],
             ['route' => 'posts.index', 'active' => 'posts.*', 'label' => __('Blog'), 'icon' => 'newspaper'],
-            ['route' => 'games', 'active' => 'games', 'label' => __('Games'), 'primary' => true],
+            ['route' => 'games', 'active' => 'games', 'label' => 'Stand', 'primary' => true],
             ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
         ];
         $moreLinks = collect($mainLinks)->reject(fn ($link) => in_array($link['route'], array_column($tabs, 'route')));

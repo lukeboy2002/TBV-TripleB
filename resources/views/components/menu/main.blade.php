@@ -7,7 +7,7 @@
 </x-link.navigation>
 
 <x-link.navigation href="{{ route('games') }}" :active="request()->routeIs('games')" icon="dices">
-    {{ __('Games') }}
+    Stand
 </x-link.navigation>
 
 <x-link.navigation href="{{ route('albums.index') }}" :active="request()->routeIs('albums.*')" icon="images">

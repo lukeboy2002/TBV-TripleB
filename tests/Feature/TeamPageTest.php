@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Players\PlayerStatistics;
+use App\Livewire\Games\PlayerStats;
 use App\Livewire\Team\TeamIndex;
 use App\Models\Game;
 use App\Models\GamePlayer;
@@ -93,4 +94,22 @@ test('team players are listed in standings order', function () {
 
     expect($component->instance()->players->pluck('username')->all())->toBe(['bert', 'anna', 'cor'])
         ->and($component->instance()->currentPlayer->username)->toBe('bert');
+});
+
+test('standings page sorts by the chosen column and counts only completed games', function () {
+    $users = ['anna' => teamPlayer('anna'), 'bert' => teamPlayer('bert')];
+    completedGame('2026-11-01', ['anna' => 1, 'bert' => 2], $users);
+    completedGame('2026-12-01', ['anna' => 1, 'bert' => 2], $users);
+    completedGame('2026-12-08', ['anna' => 2, 'bert' => 1], $users, 'in_progress');
+
+    $this->get('/games')->assertOk()->assertSee('Stand')->assertSee('Gewonnen');
+
+    $component = Livewire::test(PlayerStats::class);
+    expect($component->instance()->players->pluck('username')->all())->toBe(['bert', 'anna']);
+
+    $component->call('sort', 'completed_cups')->assertSet('sortBy', 'completed_cups');
+    expect($component->instance()->players->pluck('username')->all())->toBe(['anna', 'bert'])
+        ->and((int) $component->instance()->players->first()->completed_cups)->toBe(2);
+
+    $component->call('sort', 'not_a_column')->assertSet('sortBy', 'completed_cups');
 });
