@@ -27,7 +27,7 @@
             {{-- Desktopmenu --}}
             <nav class="hidden items-center gap-1 lg:flex">
                 @foreach ($mainLinks as $link)
-                    @php($isActive = request()->routeIs($link['active']))
+                    @php $isActive = request()->routeIs($link['active']); @endphp
                     <a href="{{ route($link['route']) }}" wire:navigate
                         @class([
                             'flex items-center gap-2 rounded-2xl px-3 py-2 text-sm font-semibold transition',
@@ -105,7 +105,7 @@
     <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-700 bg-ink/95 px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div class="mx-auto grid max-w-md grid-cols-5 items-end">
             @foreach ($tabs as $tab)
-                @php($isActive = request()->routeIs($tab['active']))
+                @php $isActive = request()->routeIs($tab['active']); @endphp
                 @if ($tab['primary'] ?? false)
                     <a href="{{ route($tab['route']) }}" wire:navigate
                        class="flex flex-col items-center gap-1 text-xs font-semibold {{ $isActive ? 'text-blue' : 'text-slate-200' }}">
@@ -149,7 +149,7 @@
             <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-600"></div>
             <div class="grid gap-2">
                 @foreach ($moreLinks as $link)
-                    @php($isActive = request()->routeIs($link['active']))
+                    @php $isActive = request()->routeIs($link['active']); @endphp
                     <a href="{{ route($link['route']) }}" wire:navigate @click="more = false"
                         @class([
                             'flex items-center gap-3 rounded-2xl px-4 py-3 font-semibold',
