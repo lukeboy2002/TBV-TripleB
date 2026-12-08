@@ -84,3 +84,15 @@ test('team page works without any games', function () {
 
     $this->get('/team')->assertOk()->assertSee('Nog geen wedstrijden gespeeld');
 });
+
+test('team page steps to the next and previous player, wrapping around', function () {
+    teamPlayer('anna');
+    teamPlayer('bert');
+    teamPlayer('cor');
+
+    Livewire::test(TeamIndex::class)
+        ->call('step', 1)->assertSet('player', 'bert')
+        ->call('step', 1)->assertSet('player', 'cor')
+        ->call('step', 1)->assertSet('player', 'anna')
+        ->call('step', -1)->assertSet('player', 'cor');
+});

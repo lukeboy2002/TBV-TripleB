@@ -4,27 +4,49 @@
     @if ($this->players->isEmpty())
         <p class="rounded-3xl border border-slate-700 bg-panel p-6 text-center text-muted">Nog geen spelers.</p>
     @else
-        {{-- Spelerskeuze --}}
-        <nav class="-mx-4 mb-5 flex gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-wrap lg:px-0">
-            @foreach ($this->players as $teamPlayer)
-                @php $isCurrent = $teamPlayer->is($this->currentPlayer); @endphp
-                <button type="button" wire:key="pick-{{ $teamPlayer->id }}" wire:click="selectPlayer('{{ $teamPlayer->username }}')"
-                        class="flex w-16 shrink-0 flex-col items-center gap-1.5 text-xs font-semibold">
-                    <img src="{{ $this->photoUrl($teamPlayer) }}" alt="{{ $teamPlayer->username }}" loading="lazy"
-                         @class([
-                             'h-14 w-14 rounded-full object-cover transition',
-                             'ring-3 ring-blue ring-offset-2 ring-offset-ink' => $isCurrent,
-                             'opacity-70 hover:opacity-100' => ! $isCurrent,
-                         ])>
-                    <span @class(['w-full truncate text-center', 'text-blue' => $isCurrent, 'text-muted' => ! $isCurrent])>{{ $teamPlayer->username }}</span>
-                </button>
-            @endforeach
-        </nav>
-
         @php
             $player = $this->currentPlayer;
             $stats = $this->statistics;
         @endphp
+
+        {{-- Spelerskeuze: vorige / keuzelijst / volgende --}}
+        <div class="mb-5 flex items-center gap-2">
+            <button type="button" wire:click="step(-1)" aria-label="Vorige speler"
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-700 bg-panel2 text-slate-200 hover:bg-slate-700">
+                <x-lucide-chevron-left class="h-5 w-5"/>
+            </button>
+
+            <div class="relative min-w-0 flex-1" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+                <button type="button" @click="open = ! open"
+                        class="flex h-12 w-full items-center gap-3 rounded-2xl border border-slate-700 bg-panel2 px-2 pe-4 text-left hover:bg-slate-700">
+                    <img src="{{ $this->photoUrl($player) }}" alt="" class="h-8 w-8 shrink-0 rounded-full object-cover object-top">
+                    <span class="flex-1 truncate font-bold">{{ $player->username }}</span>
+                    <span class="text-xs text-muted tabular-nums">{{ $this->players->search(fn ($p) => $p->is($player)) + 1 }} / {{ $this->players->count() }}</span>
+                    <x-lucide-chevron-down class="h-4 w-4 text-muted transition" ::class="open && 'rotate-180'"/>
+                </button>
+
+                <div x-show="open" x-cloak x-transition.origin.top
+                     class="absolute inset-x-0 top-full z-20 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-slate-700 bg-panel p-1.5 shadow-xl shadow-black/40">
+                    @foreach ($this->players as $teamPlayer)
+                        <button type="button" wire:key="pick-{{ $teamPlayer->id }}"
+                                wire:click="selectPlayer('{{ $teamPlayer->username }}')" @click="open = false"
+                                @class([
+                                    'flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm font-semibold',
+                                    'bg-blue/15 text-blue' => $teamPlayer->is($player),
+                                    'text-slate-200 hover:bg-panel2' => ! $teamPlayer->is($player),
+                                ])>
+                            <img src="{{ $this->photoUrl($teamPlayer) }}" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded-full object-cover object-top">
+                            <span class="truncate">{{ $teamPlayer->username }}</span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            <button type="button" wire:click="step(1)" aria-label="Volgende speler"
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-700 bg-panel2 text-slate-200 hover:bg-slate-700">
+                <x-lucide-chevron-right class="h-5 w-5"/>
+            </button>
+        </div>
 
         <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]" wire:loading.class="opacity-60">
             {{-- Hoofdkolom --}}
@@ -32,7 +54,7 @@
                 {{-- Profiel --}}
                 <section class="pool-felt overflow-hidden rounded-3xl border border-slate-700/80 shadow-xl sm:flex">
                     <img src="{{ $this->photoUrl($player) }}" alt="{{ $player->username }}"
-                         class="aspect-square w-full object-cover sm:w-64 sm:shrink-0">
+                         class="aspect-square w-full object-cover object-top sm:w-64 sm:shrink-0">
                     <div class="min-w-0 p-5">
                         <h2 class="truncate text-3xl font-black tracking-tight">{{ $player->username }}</h2>
                         <p class="truncate text-sm text-slate-200">{{ $player->name }}@if ($player->profile?->city) · {{ $player->profile->city }}@endif</p>
