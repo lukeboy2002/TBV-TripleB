@@ -27,13 +27,13 @@ test('profile page shows the same sections as the app', function () {
 
 test('details can be updated', function () {
     $this->actingAs($user = User::factory()->create());
+    $user->profile()->create(['body' => '<p>Blijft staan</p>']);
 
     Livewire::test(ProfileDetails::class)
         ->set('username', ' nieuwe-naam ')
         ->set('name', 'Nieuwe Naam')
         ->set('email', 'nieuw@example.com')
         ->set('city', 'Breda')
-        ->set('body', '<p>Hallo</p>')
         ->call('save')
         ->assertHasNoErrors();
 
@@ -41,7 +41,7 @@ test('details can be updated', function () {
     expect($user->username)->toBe('nieuwe-naam')
         ->and($user->email)->toBe('nieuw@example.com')
         ->and($user->profile->city)->toBe('Breda')
-        ->and($user->profile->body)->toBe('<p>Hallo</p>');
+        ->and($user->profile->body)->toBe('<p>Blijft staan</p>');
 });
 
 test('username must be unique', function () {

@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 use Livewire\Component;
 
 /**
- * Profiel, onderdeel Gegevens: gebruikersnaam, naam, e-mail, woonplaats en "Over mij".
+ * Profiel, onderdeel Gegevens: gebruikersnaam, naam, e-mail en woonplaats.
  * Zelfde onderdeel en teksten als in de app (TBV-TripleB_App).
  */
 class ProfileDetails extends Component
@@ -21,8 +21,6 @@ class ProfileDetails extends Component
 
     public string $city = '';
 
-    public string $body = '';
-
     public function mount(): void
     {
         $user = $this->user();
@@ -31,7 +29,6 @@ class ProfileDetails extends Component
         $this->name = (string) $user->name;
         $this->email = (string) $user->email;
         $this->city = (string) $user->profile?->city;
-        $this->body = (string) $user->profile?->body;
     }
 
     public function save(): void
@@ -46,13 +43,11 @@ class ProfileDetails extends Component
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'city' => ['nullable', 'string', 'max:255'],
-            'body' => ['nullable', 'string', 'max:20000'],
         ], [], [
             'username' => 'gebruikersnaam',
             'name' => 'naam',
             'email' => 'e-mailadres',
             'city' => 'woonplaats',
-            'body' => 'over mij',
         ]);
 
         $user->forceFill([
@@ -63,7 +58,6 @@ class ProfileDetails extends Component
 
         Profile::updateOrCreate(['user_id' => $user->id], [
             'city' => $validated['city'] ?: null,
-            'body' => $validated['body'] ?: null,
         ]);
 
         $this->dispatch('profile-updated');
