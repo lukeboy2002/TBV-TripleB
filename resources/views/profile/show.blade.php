@@ -8,5 +8,7 @@
         <livewire:profile.profile-password/>
         <livewire:profile.profile-two-factor/>
         <livewire:profile.profile-passkeys/>
+        <livewire:profile.profile-sessions/>
+        <livewire:profile.profile-delete/>
     </div>
 </x-app-layout>
