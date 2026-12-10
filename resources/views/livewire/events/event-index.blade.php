@@ -1,9 +1,5 @@
 <div class="mb-6">
-    @can('create:event')
-        <div class="flex justify-end space-x-2 pb-4">
-            <x-link.button href="{{ route('events.create') }}">{{ __('New Event') }}</x-link.button>
-        </div>
-    @endcan
+    {{-- Nieuwe events worden in de app gemaakt --}}
 
     @if ($this->events->count() >1 )
         <div class="grid grid-cols-1 gap-y-6">

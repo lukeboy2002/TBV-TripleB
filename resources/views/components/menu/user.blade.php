@@ -1,11 +1,8 @@
 @php
     $user = auth()->user();
-    $showMenuBorders = $user && (
-        $user->hasRole('admin') ||
-        $user->can('create:category') ||
-        $user->can('create:user') ||
-        $user->can('create:game')
-    );
+    // Categorie, uitnodigen, nieuw spel en nieuw event staan niet meer in het menu:
+    // spellen en events worden in de app gemaakt. De pagina's en routes bestaan nog wel.
+    $showMenuBorders = $user?->hasRole('admin');
 @endphp
 
 @if($showMenuBorders)
@@ -22,35 +19,7 @@
 </x-dropdown-link>
 @endrole
 
-@can('create:category')
-    <x-dropdown-link
-            href="{{ route('categories.index') }}">
-        {{ __('Create category') }}
-    </x-dropdown-link>
-@endcan
-
-@can('create:user')
-    <x-dropdown-link
-            href="{{ route('invitations.index') }}">
-        {{ __('Invite User') }}
-    </x-dropdown-link>
-@endcan
-
-@can('create:game')
-    <x-dropdown-link href="{{ route('game.create') }}">
-        {{ __('Create Game') }}
-    </x-dropdown-link>
-@endcan
-
-{{-- 'Create Album' staat (voorlopig) niet in het menu, net als Afbeeldingen --}}
-
-{{-- 'Create Post' staat (voorlopig) niet in het menu, net als de blog --}}
-
-@can('create:event')
-    <x-dropdown-link href="{{ route('events.create') }}">
-        {{ __('Create Event') }}
-    </x-dropdown-link>
-@endcan
+{{-- Album en post maken staan (voorlopig) niet in het menu, net als Afbeeldingen en Blog --}}
 
 @if($showMenuBorders)
     <div class="my-2 border-t border-slate-700"></div>

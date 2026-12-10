@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
@@ -24,4 +25,21 @@ test('the blog and images are not in the menus, but their pages still work', fun
         ->assertDontSee(route('albums.index').'"', false)
         ->assertDontSee(route('album.create').'"', false)
         ->assertSee(route('events.index'), false);
+});
+
+test('category, invite, new game and new event are no longer offered', function () {
+    $permissions = collect(['create:category', 'create:user', 'create:game', 'create:event'])
+        ->map(fn (string $name) => Permission::firstOrCreate(['name' => $name]));
+
+    $member = User::factory()->create();
+    $member->assignRole('member');
+    $member->givePermissionTo($permissions);
+
+    foreach (['/', '/games', '/events'] as $url) {
+        $this->actingAs($member)->get($url)->assertOk()
+            ->assertDontSee(route('categories.index').'"', false)
+            ->assertDontSee(route('invitations.index').'"', false)
+            ->assertDontSee(route('game.create').'"', false)
+            ->assertDontSee(route('events.create').'"', false);
+    }
 });

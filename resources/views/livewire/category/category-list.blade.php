@@ -15,13 +15,6 @@
                     </div>
                 @endforeach
             </div>
-            @hasanyrole('admin|member')
-            <footer class="flex flex-col gap-2">
-                <x-link.button href="{{ route('categories.index') }}">
-                    {{__('New Category')}}
-                </x-link.button>
-            </footer>
-            @endhasanyrole
         </x-card.side>
     @endif
 </div>
