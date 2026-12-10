@@ -23,7 +23,9 @@ class User extends Authenticatable implements HasPasskeys
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
-    use HasProfilePhoto;
+    use HasProfilePhoto {
+        defaultProfilePhotoUrl as jetstreamDefaultProfilePhotoUrl;
+    }
     use HasRoles;
     use InteractsWithPasskeys;
     use Notifiable;
@@ -148,5 +150,15 @@ class User extends Authenticatable implements HasPasskeys
             'password' => 'hashed',
             'is_banned' => 'boolean',
         ];
+    }
+
+    /**
+     * Zonder eigen foto: de standaardfoto uit members/, anders Jetstream-initialen.
+     */
+    protected function defaultProfilePhotoUrl(): string
+    {
+        return $this->profile?->image_path
+            ? asset('storage/'.ltrim($this->profile->image_path, '/'))
+            : $this->jetstreamDefaultProfilePhotoUrl();
     }
 }
