@@ -45,9 +45,7 @@
                         <x-slot name="trigger">
                             <button type="button" aria-label="{{ __('Manage Account') }}"
                                     class="flex rounded-full focus:outline-none focus:ring-2 focus:ring-blue">
-                                <img class="h-11 w-11 shrink-0 rounded-full border border-slate-700 object-cover"
-                                     src="{{ $user->profile_photo_url }}"
-                                     alt="{{ $user->username }}"/>
+                                <x-avatar :user="$user" size="h-11 w-11" class="border border-slate-700"/>
                             </button>
                         </x-slot>
 

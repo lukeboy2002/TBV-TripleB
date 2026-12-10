@@ -217,3 +217,15 @@ test('an account can be deleted with the password, the default photo stays', fun
     Storage::disk('public')->assertMissing('profile-photos/eigen.jpg');
     Storage::disk('public')->assertExists('members/jan.jpg');
 });
+
+test('het menu toont de standaardfoto in plaats van initialen', function () {
+    $user = User::factory()->create(['profile_photo_path' => null]);
+    $user->profile()->create(['image_path' => 'members/jan.jpg']);
+
+    expect($user->fresh()->profile_photo_url)->toEndWith('/storage/members/jan.jpg');
+
+    $this->actingAs($user)->get(route('profile.show'))
+        ->assertOk()
+        ->assertSee('storage/members/jan.jpg', false)
+        ->assertDontSee('ui-avatars.com', false);
+});
