@@ -42,11 +42,7 @@
     </x-dropdown-link>
 @endcan
 
-@can('create:album')
-    <x-dropdown-link href="{{ route('album.create') }}">
-        {{ __('Create Album') }}
-    </x-dropdown-link>
-@endcan
+{{-- 'Create Album' staat (voorlopig) niet in het menu, net als Afbeeldingen --}}
 
 {{-- 'Create Post' staat (voorlopig) niet in het menu, net als de blog --}}
 

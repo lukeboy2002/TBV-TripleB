@@ -10,9 +10,7 @@
     Stand
 </x-link.navigation>
 
-<x-link.navigation href="{{ route('albums.index') }}" :active="request()->routeIs('albums.*')" icon="images">
-    {{ __('Images') }}
-</x-link.navigation>
+{{-- Afbeeldingen staat (voorlopig) niet in het menu --}}
 
 {{-- Blog staat (voorlopig) niet in het menu --}}
 

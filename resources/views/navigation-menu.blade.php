@@ -1,13 +1,12 @@
 @php
     $user = auth()->user();
 
-    // Hoofdmenu (desktop in de kopbalk, mobiel in de onderbalk / "Meer")
+    // Hoofdmenu (desktop in de kopbalk, mobiel in de onderbalk)
     $mainLinks = [
         ['route' => 'home', 'active' => 'home', 'label' => __('Home'), 'icon' => 'house'],
         ['route' => 'team', 'active' => 'team', 'label' => __('Team'), 'icon' => 'users'],
         ['route' => 'games', 'active' => 'games', 'label' => 'Stand', 'icon' => 'trophy'],
-        ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
-        // Blog staat (voorlopig) niet in het menu; de pagina's en routes bestaan nog wel.
+        // Afbeeldingen en Blog staan (voorlopig) niet in het menu; de pagina's en routes bestaan nog wel.
     ];
 
     if ($user?->hasAnyRole(['member', 'admin'])) {
@@ -15,7 +14,7 @@
     }
 @endphp
 
-<div x-data="{ more: false }" @keydown.escape.window="more = false">
+<div>
     {{-- Kopbalk --}}
     <header class="sticky top-0 z-30 border-b border-slate-700 bg-ink/95 backdrop-blur">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 lg:px-6">
@@ -88,22 +87,18 @@
         </div>
     </header>
 
-    {{-- Onderbalk op mobiel, zoals in de app --}}
+    {{-- Onderbalk op mobiel, zoals in de app: de 8-bal (Stand) staat altijd in het midden --}}
     @php
-        $tabs = [
-            ['route' => 'home', 'active' => 'home', 'label' => __('Home'), 'icon' => 'house'],
-            ['route' => 'team', 'active' => 'team', 'label' => __('Team'), 'icon' => 'users'],
-            ['route' => 'games', 'active' => 'games', 'label' => 'Stand', 'primary' => true],
-            ['route' => 'albums.index', 'active' => 'albums.*', 'label' => __('Images'), 'icon' => 'images'],
-        ];
-        $moreLinks = collect($mainLinks)->reject(fn ($link) => in_array($link['route'], array_column($tabs, 'route')));
-        $moreActive = $moreLinks->contains(fn ($link) => request()->routeIs($link['active']));
-        // "Meer" alleen tonen als er iets in staat
-        $showMore = $moreLinks->isNotEmpty() || (! $user && Route::has('register'));
+        $sideTabs = collect($mainLinks)->reject(fn ($link) => $link['route'] === 'games')->values();
+        if ($user && $sideTabs->count() % 2 === 1) {
+            $sideTabs->push(['route' => 'profile.show', 'active' => 'profile.*', 'label' => __('Profile'), 'icon' => 'circle-user-round']);
+        }
+        $tabs = $sideTabs->all();
+        array_splice($tabs, intdiv(count($tabs), 2), 0, [['route' => 'games', 'active' => 'games', 'label' => 'Stand', 'primary' => true]]);
     @endphp
 
     <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-700 bg-ink/95 px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-        <div @class(['mx-auto grid max-w-md items-end', 'grid-cols-5' => $showMore, 'grid-cols-4' => ! $showMore])>
+        <div @class(['mx-auto grid max-w-md items-end', 'grid-cols-5' => count($tabs) === 5, 'grid-cols-3' => count($tabs) === 3])>
             @foreach ($tabs as $tab)
                 @php $isActive = request()->routeIs($tab['active']); @endphp
                 @if ($tab['primary'] ?? false)
@@ -127,52 +122,7 @@
                 @endif
             @endforeach
 
-            @if ($showMore)
-            <button type="button" @click="more = true"
-                @class(['flex flex-col items-center gap-1 text-xs', 'text-blue' => $moreActive, 'text-muted hover:text-slate-200' => ! $moreActive])>
-                <x-lucide-ellipsis class="h-6 w-6"/>
-                <span>{{ __('More') }}</span>
-            </button>
-            @endif
         </div>
     </nav>
 
-    {{-- "Meer"-paneel op mobiel --}}
-    <div x-show="more" x-cloak class="fixed inset-0 z-40 lg:hidden">
-        <div class="absolute inset-0 bg-black/60" @click="more = false" x-transition.opacity></div>
-        <div x-show="more"
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="translate-y-full"
-             x-transition:enter-end="translate-y-0"
-             x-transition:leave="transition ease-in duration-150"
-             x-transition:leave-start="translate-y-0"
-             x-transition:leave-end="translate-y-full"
-             class="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border-t border-slate-700 bg-panel px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-600"></div>
-            <div class="grid gap-2">
-                @foreach ($moreLinks as $link)
-                    @php $isActive = request()->routeIs($link['active']); @endphp
-                    <a href="{{ route($link['route']) }}" wire:navigate @click="more = false"
-                        @class([
-                            'flex items-center gap-3 rounded-2xl px-4 py-3 font-semibold',
-                            'bg-blue/15 text-blue' => $isActive,
-                            'bg-panel2 text-slate-100 hover:bg-slate-700' => ! $isActive,
-                        ])>
-                        <x-dynamic-component :component="'lucide-' . $link['icon']" class="h-5 w-5"/>
-                        {{ $link['label'] }}
-                    </a>
-                @endforeach
-
-                @guest
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}" wire:navigate
-                           class="flex items-center gap-3 rounded-2xl bg-panel2 px-4 py-3 font-semibold hover:bg-slate-700">
-                            <x-lucide-user-plus class="h-5 w-5"/>
-                            {{ __('Register') }}
-                        </a>
-                    @endif
-                @endguest
-            </div>
-        </div>
-    </div>
 </div>
