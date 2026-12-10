@@ -15,7 +15,7 @@
 {{-- Blog staat (voorlopig) niet in het menu --}}
 
 @hasanyrole('member|admin')
-<x-link.navigation href="{{ route('events.index') }}" :active="request()->routeIs('events.*')" icon="calendar-days">
-    {{ __('Events') }}
+<x-link.navigation href="{{ route('agenda.index') }}" :active="request()->routeIs('agenda.*')" icon="calendar-days">
+    Agenda
 </x-link.navigation>
 @endhasanyrole

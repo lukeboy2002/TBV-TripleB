@@ -10,7 +10,7 @@
     ];
 
     if ($user?->hasAnyRole(['member', 'admin'])) {
-        $mainLinks[] = ['route' => 'events.index', 'active' => 'events.*', 'label' => __('Events'), 'icon' => 'calendar-days'];
+        $mainLinks[] = ['route' => 'agenda.index', 'active' => 'agenda.*', 'label' => 'Agenda', 'icon' => 'calendar-days'];
     }
 @endphp
 

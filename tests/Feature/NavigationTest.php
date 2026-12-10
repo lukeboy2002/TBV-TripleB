@@ -24,7 +24,8 @@ test('the blog and images are not in the menus, but their pages still work', fun
         ->assertDontSee(route('post.create').'"', false)
         ->assertDontSee(route('albums.index').'"', false)
         ->assertDontSee(route('album.create').'"', false)
-        ->assertSee(route('events.index'), false);
+        ->assertSee(route('agenda.index'), false)
+        ->assertSeeText('Agenda');
 });
 
 test('category, invite, new game and new event are no longer offered', function () {
@@ -35,11 +36,11 @@ test('category, invite, new game and new event are no longer offered', function 
     $member->assignRole('member');
     $member->givePermissionTo($permissions);
 
-    foreach (['/', '/games', '/events'] as $url) {
+    foreach (['/', '/games', '/agenda'] as $url) {
         $this->actingAs($member)->get($url)->assertOk()
             ->assertDontSee(route('categories.index').'"', false)
             ->assertDontSee(route('invitations.index').'"', false)
             ->assertDontSee(route('game.create').'"', false)
-            ->assertDontSee(route('events.create').'"', false);
+            ->assertDontSee('/events/create', false);
     }
 });

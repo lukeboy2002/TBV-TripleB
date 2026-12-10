@@ -3,10 +3,10 @@
 use App\Http\Controllers\AcceptInvitationController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EditorUploadController;
-use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\RolesController;
 use App\Http\Controllers\Admin\UserRolesController;
+use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\GamesController;
 use App\Http\Controllers\PostController;
@@ -47,7 +47,11 @@ Route::middleware(['auth', config('jetstream.auth_session'), 'verified'])->group
     Route::get('game/create', App\Http\Controllers\Admin\GamesController::class)->middleware('role:admin|member')->name('game.create');
     Route::get('album/create', [App\Http\Controllers\Admin\AlbumController::class, 'create'])->middleware('role:admin|member')->name('album.create');
     Route::get('album/{album:slug}/edit', [App\Http\Controllers\Admin\AlbumController::class, 'edit'])->middleware('role:admin|member')->name('album.edit');
-    Route::resource('events', EventController::class)->middleware('role:admin|member')->except('destroy', 'store', 'update');
+    Route::get('agenda', [AgendaController::class, 'index'])->middleware('role:admin|member')->name('agenda.index');
+    Route::get('agenda/{event:slug}', [AgendaController::class, 'show'])->middleware('role:admin|member')->name('agenda.show');
+    // Oude adressen (bijv. in eerder verstuurde mails) blijven werken.
+    Route::permanentRedirect('events', '/agenda');
+    Route::get('events/{slug}', fn (string $slug) => redirect('/agenda/'.$slug, 301));
 
     Route::post('editor/uploads/images', [EditorUploadController::class, 'store'])->name('editor.uploads.images');
     // TipTap editor image upload endpoint!

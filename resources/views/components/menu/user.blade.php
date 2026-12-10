@@ -1,7 +1,7 @@
 @php
     $user = auth()->user();
     // Categorie, uitnodigen, nieuw spel en nieuw event staan niet meer in het menu:
-    // spellen en events worden in de app gemaakt. De pagina's en routes bestaan nog wel.
+    // spellen en agenda-uitnodigingen worden in de app gemaakt.
     $showMenuBorders = $user?->hasRole('admin');
 @endphp
 
