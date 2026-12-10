@@ -1,8 +1,6 @@
 <?php
 
-use App\Http\Controllers\AcceptInvitationController;
 use App\Http\Controllers\Admin\EditorUploadController;
-use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\RolesController;
 use App\Http\Controllers\Admin\UserRolesController;
 use App\Http\Controllers\AgendaController;
@@ -22,8 +20,6 @@ Route::get('/banned', function () {
     return view('auth.banned');
 })->name('banned');
 
-Route::get('accept-invitation/create', [AcceptInvitationController::class, 'create'])->name('accept-invitation.create')->middleware('hasInvitation');
-Route::post('accept-invitation/store', [AcceptInvitationController::class, 'store'])->name('accept-invitation.store');
 Route::get('team', TeamController::class)->name('team');
 Route::get('games', GamesController::class)->name('games');
 Route::get('albums', [AlbumController::class, 'index'])->name('albums.index');
@@ -36,7 +32,6 @@ Route::middleware(['auth', config('jetstream.auth_session'), 'verified'])->group
     Route::get('roles/{role}/edit', [RolesController::class, 'edit'])->middleware('role:admin')->name('roles.edit');
     Route::get('users', [UserRolesController::class, 'index'])->middleware('role:admin')->name('users.index');
     Route::get('users/{user:username}/edit', [UserRolesController::class, 'edit'])->middleware('role:admin')->name('users.edit');
-    Route::get('invitations', InvitationController::class)->middleware('role:admin|member')->name('invitations.index');
     Route::get('game/create', App\Http\Controllers\Admin\GamesController::class)->middleware('role:admin|member')->name('game.create');
     Route::get('album/create', [App\Http\Controllers\Admin\AlbumController::class, 'create'])->middleware('role:admin|member')->name('album.create');
     Route::get('album/{album:slug}/edit', [App\Http\Controllers\Admin\AlbumController::class, 'edit'])->middleware('role:admin|member')->name('album.edit');

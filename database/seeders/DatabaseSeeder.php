@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Album;
 use App\Models\Event;
 use App\Models\EventAttendance;
-use App\Models\Invitation;
 use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -44,11 +43,6 @@ class DatabaseSeeder extends Seeder
             $this->call(Ruudseeder::class),
         ]];
         $members = User::all();
-        foreach ($members as $member) {
-            Invitation::factory(2)->create([
-                'invited_by' => $member->id,
-            ]);
-        }
 
         $users = User::factory(10)->create();
         foreach ($users as $user) {

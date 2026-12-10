@@ -39,7 +39,7 @@ test('invite, new game and new event are no longer offered', function () {
     foreach (['/', '/games', '/agenda'] as $url) {
         $this->actingAs($member)->get($url)->assertOk()
             ->assertDontSee('/categories', false)
-            ->assertDontSee(route('invitations.index').'"', false)
+            ->assertDontSee('/invitations', false)
             ->assertDontSee(route('game.create').'"', false)
             ->assertDontSee('/events/create', false);
     }
