@@ -9,7 +9,7 @@ use Livewire\Component;
 
 /**
  * Profiel, onderdeel Gegevens: gebruikersnaam, naam, e-mail, woonplaats en "Over mij".
- * Zelfde onderdeel en teksten als in de app.
+ * Zelfde onderdeel en teksten als in de app (TBV-TripleB_App).
  */
 class ProfileDetails extends Component
 {

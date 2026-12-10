@@ -16,7 +16,7 @@ use Throwable;
 
 /**
  * Profiel, onderdeel Passkeys: toevoegen en verwijderen. Ze gelden ook voor de app.
- * Zelfde onderdeel en teksten als in de app.
+ * Zelfde onderdeel en teksten als in de app (TBV-TripleB_App).
  */
 class ProfilePasskeys extends Component
 {

@@ -8,7 +8,7 @@ use Illuminate\Validation\Rules\Password;
 use Livewire\Component;
 
 /**
- * Profiel, onderdeel Wachtwoord wijzigen. Zelfde onderdeel en teksten als in de app.
+ * Profiel, onderdeel Wachtwoord wijzigen. Zelfde onderdeel en teksten als in de app (TBV-TripleB_App).
  */
 class ProfilePassword extends Component
 {

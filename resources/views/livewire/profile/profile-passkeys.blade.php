@@ -26,7 +26,7 @@
                 <span class="block truncate font-semibold">{{ $passkey->name }}</span>
                 <span class="text-xs text-muted">{{ $passkey->last_used_at ? 'Laatst gebruikt '.$passkey->last_used_at->diffForHumans() : 'Nog niet gebruikt' }}</span>
             </span>
-            <button type="button" wire:click="delete({{ $passkey->id }})" wire:confirm="Passkey '{{ $passkey->name }}' verwijderen? Hij werkt dan ook niet meer in de app."
+            <button type="button" wire:click="delete({{ $passkey->id }})" wire:confirm="Passkey '{{ $passkey->name }}' verwijderen? Hij werkt dan niet meer op de site en in de app."
                     class="rounded-full px-3 py-1.5 text-sm font-semibold text-red-300 hover:bg-red-500/10">Verwijderen</button>
         </div>
     @empty

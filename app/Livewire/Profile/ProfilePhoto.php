@@ -10,7 +10,7 @@ use Livewire\WithFileUploads;
 
 /**
  * Profiel, onderdeel Foto: eigen foto kiezen of terug naar de standaardfoto (members/…).
- * Zelfde onderdeel en teksten als in de app.
+ * Zelfde onderdeel en teksten als in de app (TBV-TripleB_App).
  */
 class ProfilePhoto extends Component
 {

@@ -16,7 +16,7 @@ use Livewire\Component;
 /**
  * Profiel, onderdeel Tweestapsverificatie (authenticator-app + herstelcodes).
  * Werkt met dezelfde kolommen als Fortify, dus aan op de site = aan in de app en andersom.
- * Zelfde onderdeel en teksten als in de app.
+ * Zelfde onderdeel en teksten als in de app (TBV-TripleB_App).
  */
 class ProfileTwoFactor extends Component
 {

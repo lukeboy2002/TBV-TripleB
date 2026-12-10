@@ -152,3 +152,13 @@ test('the default member photo is never deleted', function () {
 
     Storage::disk('public')->assertExists('members/jan.jpg');
 });
+
+test('the two factor step at login looks like the app', function () {
+    $user = User::factory()->create();
+
+    $this->withSession(['login.id' => $user->id, 'login.remember' => false])
+        ->get('/two-factor-challenge')
+        ->assertOk()
+        ->assertSee('Tweestapsverificatie')
+        ->assertSee('Herstelcode gebruiken');
+});

@@ -24,7 +24,7 @@ window.bioEditor = (body) => {
                 content: this.body || '',
                 editorProps: {
                     attributes: {
-                        class: 'prose prose-invert prose-sm max-w-none min-h-32 px-4 py-3 text-slate-100 focus:outline-none',
+                        class: 'min-h-32 space-y-2 px-4 py-3 text-sm text-slate-100 focus:outline-none [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc',
                         'aria-label': 'Over mij',
                     },
                 },
