@@ -1,11 +1,14 @@
 <?php
 
+use App\Livewire\Profile\ProfileDelete;
 use App\Livewire\Profile\ProfileDetails;
 use App\Livewire\Profile\ProfilePassword;
 use App\Livewire\Profile\ProfilePhoto;
+use App\Livewire\Profile\ProfileSessions;
 use App\Livewire\Profile\ProfileTwoFactor;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Fortify\Fortify;
@@ -161,4 +164,56 @@ test('the two factor step at login looks like the app', function () {
         ->assertOk()
         ->assertSee('Tweestapsverificatie')
         ->assertSee('Herstelcode gebruiken');
+});
+
+test('sessions of the site and the app are listed and others can be logged out', function () {
+    config(['session.driver' => 'database']);
+    $this->actingAs($user = User::factory()->create());
+    $other = User::factory()->create();
+
+    DB::table('sessions')->insert([
+        ['id' => 'telefoon', 'user_id' => $user->id, 'ip_address' => '10.0.0.1', 'user_agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', 'payload' => '', 'last_activity' => now()->subHour()->timestamp],
+        ['id' => 'ander', 'user_id' => $other->id, 'ip_address' => '10.0.0.2', 'user_agent' => 'x', 'payload' => '', 'last_activity' => now()->timestamp],
+    ]);
+
+    $component = Livewire::test(ProfileSessions::class)
+        ->assertSee('Safari op iPhone')
+        ->call('ask')
+        ->set('password', 'fout')
+        ->call('logoutOtherSessions')
+        ->assertHasErrors('password');
+
+    expect(DB::table('sessions')->where('id', 'telefoon')->exists())->toBeTrue();
+
+    $component->set('password', 'password')->call('logoutOtherSessions')->assertHasNoErrors();
+
+    expect(DB::table('sessions')->where('id', 'telefoon')->exists())->toBeFalse()
+        ->and(DB::table('sessions')->where('id', 'ander')->exists())->toBeTrue();
+});
+
+test('an account can be deleted with the password, the default photo stays', function () {
+    Storage::fake('public');
+    Storage::disk('public')->put('members/jan.jpg', 'x');
+    Storage::disk('public')->put('profile-photos/eigen.jpg', 'x');
+    $this->actingAs($user = User::factory()->create(['profile_photo_path' => 'profile-photos/eigen.jpg']));
+    $user->profile()->create(['image_path' => 'members/jan.jpg']);
+
+    Livewire::test(ProfileDelete::class)
+        ->call('ask')
+        ->set('password', 'fout')
+        ->call('deleteAccount')
+        ->assertHasErrors('password');
+
+    expect(User::find($user->id))->not->toBeNull();
+
+    Livewire::test(ProfileDelete::class)
+        ->call('ask')
+        ->set('password', 'password')
+        ->call('deleteAccount')
+        ->assertRedirect('/');
+
+    expect(User::find($user->id))->toBeNull();
+    $this->assertGuest();
+    Storage::disk('public')->assertMissing('profile-photos/eigen.jpg');
+    Storage::disk('public')->assertExists('members/jan.jpg');
 });
