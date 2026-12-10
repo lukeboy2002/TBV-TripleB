@@ -2,8 +2,6 @@
 
 namespace App\Providers;
 
-use App\Models\Comment;
-use App\Models\Post;
 use App\Models\User;
 use App\Support\ImageCompressor;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -32,13 +30,7 @@ class AppServiceProvider extends ServiceProvider
         Model::preventAccessingMissingAttributes(! $this->app->isProduction());
 
         Relation::morphMap([
-            'post' => Post::class,
-            'comment' => Comment::class,
             'user' => User::class,
-            // 'category' is not required here since Category is not used in a polymorphic relation
-            // but keeping it is harmless. Remove or keep based on preference.
-            // 'category' => Category::class,
-            //            'tag' => Tag::class,
         ]);
 
         // Compress originals for all newly added Spatie Media Library items

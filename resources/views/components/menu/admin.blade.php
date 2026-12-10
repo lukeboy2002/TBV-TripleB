@@ -14,10 +14,4 @@
 
     @endrole
 
-    {{--        TODO: POSTINDEX per User--}}
-    {{--        <x-link.navigation href=""--}}
-    {{--                           icon="users">--}}
-    {{--            {{ __('Post') }}--}}
-    {{--        </x-link.navigation>--}}
-
 </div>

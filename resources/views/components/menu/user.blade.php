@@ -1,6 +1,6 @@
 @php
     $user = auth()->user();
-    // Categorie, uitnodigen, nieuw spel en nieuw event staan niet meer in het menu:
+    // Uitnodigen, nieuw spel en nieuw event staan niet meer in het menu:
     // spellen en agenda-uitnodigingen worden in de app gemaakt.
     $showMenuBorders = $user?->hasRole('admin');
 @endphp
@@ -19,7 +19,7 @@
 </x-dropdown-link>
 @endrole
 
-{{-- Album en post maken staan (voorlopig) niet in het menu, net als Afbeeldingen en Blog --}}
+{{-- Album maken staat (voorlopig) niet in het menu, net als Afbeeldingen --}}
 
 @if($showMenuBorders)
     <div class="my-2 border-t border-slate-700"></div>

@@ -3,12 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\Album;
-use App\Models\Category;
-use App\Models\Comment;
 use App\Models\Event;
 use App\Models\EventAttendance;
 use App\Models\Invitation;
-use App\Models\Post;
 use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -25,9 +22,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(RolesAndPermissionsSeeder::class);
-
-        $this->call(CategorySeeder::class);
-        $categories = Category::all();
 
         $this->call(TagsSeeder::class);
         $tags = Tag::all();
@@ -63,16 +57,6 @@ class DatabaseSeeder extends Seeder
             $profile = Profile::create([
                 'user_id' => $user->id,
             ]);
-        }
-
-        $posts = Post::factory(100)
-            ->has(Comment::factory(15)->recycle([$members, $users]))
-            ->recycle([$members, $categories])
-            ->create();
-        foreach ($posts as $post) {
-            $random_tag = rand(0, 3);
-            $tag = $tags[$random_tag];
-            $post->tags()->attach($tag);
         }
 
         $albums = Album::factory(8)
