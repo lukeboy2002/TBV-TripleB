@@ -1,22 +1,15 @@
 @props(['active' => false, 'icon' => null])
 
 @php
-    $base = 'flex items-center px-4 py-4 transition-all duration-200 text-base font-medium leading-5';
-    $inactive = 'hover:bg-background-hover hover:text-secondary text-primary focus:outline-hidden focus:text-secondary';
-    $activeClasses = 'bg-background-hover text-secondary focus:outline-hidden focus:text-secondary';
-    $classes = $base . ' ' . ($active ? $activeClasses : $inactive);
-
-    // sm: label onzichtbaar, zichtbaar bij hover/focus op .group (aside)
-    // md+: label altijd zichtbaar
-    $labelClasses = 'ml-3 whitespace-nowrap transition-opacity duration-300
-                     opacity-0 group-hover:opacity-100 group-focus-within:opacity-100
-                     2xl:opacity-100';
+    $classes = 'flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition '
+        . ($active
+            ? 'bg-blue/15 text-blue'
+            : 'bg-panel2 text-slate-200 hover:bg-slate-700 lg:bg-transparent lg:hover:bg-panel2');
 @endphp
 
 <a wire:navigate {{ $attributes->merge(['class' => $classes]) }}>
     @if ($icon)
-        @php $componentName = 'lucide-' . $icon; @endphp
-        <x-dynamic-component :component="$componentName" class="w-6 h-6 flex-shrink-0"/>
+        <x-dynamic-component :component="'lucide-' . $icon" class="h-5 w-5 shrink-0"/>
     @endif
-    <span class="{{ $labelClasses }}">{{ $slot }}</span>
+    <span>{{ $slot }}</span>
 </a>

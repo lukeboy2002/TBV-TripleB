@@ -1,70 +1,42 @@
 @props(['title' => ''])
-        <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark bg-ink">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <title>{{ $title }} - {{ config('app.name', 'Laravel') }}</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.bunny.net/css?family=montserrat:100,200,300,400,500,600,700,800,900&display=swap"
-          rel="stylesheet"/>
-
-    <!-- Scripts -->
-    <script>
-        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
-        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-    </script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <!-- Styles -->
-    @livewireStyles
-    @stack('styles')
+    @include('layouts.partials.head', ['title' => $title])
 </head>
-<body class="font-sans antialiased">
+<body class="min-h-screen bg-ink font-sans text-slate-100 antialiased">
 <x-banner/>
 
-<div class="min-h-screen bg-body z-0">
+<div class="min-h-screen pb-28 lg:pb-10">
     @livewire('navigation-menu')
 
-    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <aside class="fixed top-[6.5rem] left-0 h-[calc(100vh-6.5rem)] bg-background text-primary flex flex-col items-center py-6 transition-all duration-300 group
-                           w-16 hover:w-56 focus-within:w-56
-                           2xl:w-56 2xl:hover:w-56 2xl:focus-within:w-56 z-40">
-            <nav class="flex flex-col w-full">
-                <x-menu.admin/>
-            </nav>
-        </aside>
+    <section class="mx-auto max-w-6xl px-4 py-6 lg:px-6">
+        <div class="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
+            <!-- Beheermenu: op mobiel horizontaal te scrollen, op desktop een zijkolom -->
+            <aside class="lg:sticky lg:top-24 lg:self-start">
+                <nav class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:rounded-3xl lg:border lg:border-slate-700 lg:bg-panel/90 lg:p-3">
+                    <x-menu.admin/>
+                </nav>
+            </aside>
 
-
-        <!-- Content -->
-        <div class="pl-16">
-            <!-- Page Content -->
-            @if (isset($side))
-                <div class="mx-auto flex max-w-7xl flex-wrap pt-4">
-                    <main class="flex w-full flex-col px-3 lg:w-3/4">
+            <div class="min-w-0">
+                @if (isset($side))
+                    <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+                        <main class="flex min-w-0 flex-col">
+                            {{ $slot }}
+                        </main>
+                        <aside class="flex flex-col gap-5">
+                            {{ $side }}
+                        </aside>
+                    </div>
+                @else
+                    <main>
                         {{ $slot }}
                     </main>
-                    <aside class="flex w-full flex-col px-3 pt-0 lg:w-1/4 mb-20">
-                        {{ $side }}
-                    </aside>
-                </div>
-            @else
-                <main class="pt-4">
-                    {{ $slot }}
-                </main>
-            @endif
+                @endif
+            </div>
         </div>
     </section>
-
 </div>
 
 @stack('modals')

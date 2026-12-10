@@ -1,4 +1,1 @@
-<div class="flex gap-2 items-end pb-6">
-    <div class="text-primary font-secondary font-black text-2xl text-nowrap uppercase">{{ $slot }}</div>
-    <div class="w-full border-t-4 border-secondary mb-1"></div>
-</div>
+<h1 class="pb-5 text-2xl font-extrabold tracking-tight text-slate-100">{{ $slot }}</h1>

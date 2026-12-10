@@ -7,7 +7,7 @@
     </div>
     <x-card.default>
         <div class="relative overflow-x-auto shadow-md rounded-lg">
-            <table class="w-full text-sm text-left rtl:text-right text-primary-muted border border-secondary/30">
+            <table class="w-full text-sm text-left rtl:text-right text-primary-muted border border-slate-700">
                 <thead class="text-xs text-primary bg-background-hover">
                 <tr>
                     <th scope="col" class="px-6 py-3">{{ __('name') }}</th>
@@ -19,7 +19,7 @@
                 </thead>
                 <tbody>
                 @foreach($roles as $role)
-                    <tr wire:key="{{$role->id}}" class="bg-transparent border-b border-secondary/30 ">
+                    <tr wire:key="{{$role->id}}" class="bg-transparent border-b border-slate-700 ">
                         <td class="px-6 py-4 font-medium whitespace-nowrap ">
                             {{ $role->name }}
                         </td>
@@ -57,9 +57,9 @@
 
                 <!-- Main modal -->
                 <div class="flex justify-between items-center h-screen max-w-md mx-auto">
-                    <div class="bg-background border border-secondary/30 relative rounded-lg shadow-sm w-full">
+                    <div class="bg-background border border-slate-700 relative rounded-3xl shadow-sm w-full">
                         <!-- Modal header -->
-                        <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-secondary/30">
+                        <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-slate-700">
                             <h3 class="text-xl font-semibold text-secondary font-secondary">
                                 {{ __('Delete Role') }}
                             </h3>

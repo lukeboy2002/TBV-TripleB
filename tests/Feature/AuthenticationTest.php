@@ -31,3 +31,25 @@ test('users cannot authenticate with invalid password', function () {
 
     $this->assertGuest();
 });
+
+test('users can authenticate with their email address too, like the app', function () {
+    $user = User::factory()->create();
+
+    $this->post('/login', [
+        'username' => '  '.$user->email.' ',
+        'password' => 'password',
+    ]);
+
+    $this->assertAuthenticatedAs($user);
+});
+
+test('a wrong login shows the Dutch message from the app', function () {
+    $user = User::factory()->create();
+
+    $this->post('/login', [
+        'username' => $user->username,
+        'password' => 'wrong-password',
+    ])->assertSessionHasErrors(['username' => 'Deze gegevens kloppen niet.']);
+
+    $this->assertGuest();
+});

@@ -4,7 +4,7 @@
             <x-heading.sub>All Users</x-heading.sub>
             <x-card.default>
                 <div class="relative overflow-x-auto shadow-md rounded-lg">
-                    <table class="w-full text-sm text-left rtl:text-right text-primary-muted border border-secondary/30">
+                    <table class="w-full text-sm text-left rtl:text-right text-primary-muted border border-slate-700">
                         <thead class="text-xs text-primary bg-background-hover">
                         <tr>
                             @include('livewire.components.sortable-th',[
@@ -22,7 +22,7 @@
                         </thead>
                         <tbody>
                         @foreach($users as $user)
-                            <tr wire:key="{{$user->id}}" class="bg-transparent border-b border-secondary/30 ">
+                            <tr wire:key="{{$user->id}}" class="bg-transparent border-b border-slate-700 ">
                                 <td class="px-6 py-4 font-medium whitespace-nowrap ">
                                     {{ ucfirst($user->username) }}
                                 </td>
@@ -48,7 +48,7 @@
                                                 @checked($user->is_banned)
                                                 wire:click="toggleBan({{ $user->id }})"
                                         >
-                                        <div class="relative w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500"></div>
+                                        <div class="relative w-11 h-6 bg-slate-700 rounded-full peer dark:bg-slate-700 peer-focus:ring-4 peer-focus:ring-sky-300 dark:peer-focus:ring-sky-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-700 peer-checked:bg-sky-500 dark:peer-checked:bg-sky-500"></div>
                                     </label>
                                 </td>
                                 <td class="py-4 pr-4 text-right flex item-center justify-end gap-2">

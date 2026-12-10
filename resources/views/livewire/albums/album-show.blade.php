@@ -100,9 +100,9 @@
 
                     <!-- Main modal -->
                     <div class="flex justify-between items-center h-screen max-w-3xl mx-auto">
-                        <div class="bg-background border border-secondary/30 relative rounded-lg shadow-sm w-full">
+                        <div class="bg-background border border-slate-700 relative rounded-3xl shadow-sm w-full">
                             <!-- Modal header -->
-                            <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-secondary/30">
+                            <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-slate-700">
                                 <h3 class="text-xl font-semibold text-secondary font-secondary">
                                     {{ __('Image') }}
                                 </h3>
@@ -120,7 +120,7 @@
                                          class="block w-full max-h-[80vh] object-contain bg-black/60">
                                 @endif
                             </div>
-                            <div class="p-4 md:p-5 flex justify-end gap-2 border-t border-secondary/30">
+                            <div class="p-4 md:p-5 flex justify-end gap-2 border-t border-slate-700">
                                 <x-button.secondary wire:click="toggleModal" type="button">
                                     {{ __('Close') }}
                                 </x-button.secondary>

@@ -2,32 +2,32 @@
 
 @php
     $baseColors = match ($color) {
-        'blue' => 'bg-blue-100 text-blue-800',
-        'gray' => 'bg-gray-100 text-gray-800',
-        'red' => 'bg-red-100 text-red-800',
-        'green' => 'bg-green-100 text-green-800',
-        'yellow' => 'bg-yellow-100 text-yellow-800',
-        'indigo' => 'bg-indigo-100 text-indigo-800',
-        'purple' => 'bg-purple-100 text-purple-800',
-        'pink' => 'bg-pink-100 text-pink-800',
-        default => 'bg-orange-100 text-orange-800',
+        'blue' => 'bg-blue-500/15 text-blue-300',
+        'gray' => 'bg-gray-500/15 text-gray-300',
+        'red' => 'bg-red-500/15 text-red-300',
+        'green' => 'bg-green-500/15 text-green-300',
+        'yellow' => 'bg-yellow-500/15 text-yellow-300',
+        'indigo' => 'bg-indigo-500/15 text-indigo-300',
+        'purple' => 'bg-purple-500/15 text-purple-300',
+        'pink' => 'bg-pink-500/15 text-pink-300',
+        default => 'bg-orange-500/15 text-orange-300',
     };
 
     $activeColors = match ($color) {
-        'blue' => 'bg-blue-100 text-blue-800 border-blue-500',
-        'gray' => 'bg-gray-100 text-gray-800 border-gray-500',
-        'red' => 'bg-red-100 text-red-800 border-red-500',
-        'green' => 'bg-green-100 text-green-800 border-green-500',
-        'yellow' => 'bg-yellow-100 text-yellow-800 border-yellow-500',
-        'indigo' => 'bg-indigo-100 text-indigo-800 border-indigo-500',
-        'purple' => 'bg-purple-100 text-purple-800 border-purple-500',
-        'pink' => 'bg-pink-100 text-pink-800 border-pink-500',
-        default => 'bg-orange-100 text-orange-800 border-orange-500',
+        'blue' => 'bg-blue-500/15 text-blue-300 border-blue-500',
+        'gray' => 'bg-gray-500/15 text-gray-300 border-gray-500',
+        'red' => 'bg-red-500/15 text-red-300 border-red-500',
+        'green' => 'bg-green-500/15 text-green-300 border-green-500',
+        'yellow' => 'bg-yellow-500/15 text-yellow-300 border-yellow-500',
+        'indigo' => 'bg-indigo-500/15 text-indigo-300 border-indigo-500',
+        'purple' => 'bg-purple-500/15 text-purple-300 border-purple-500',
+        'pink' => 'bg-pink-500/15 text-pink-300 border-pink-500',
+        default => 'bg-orange-500/15 text-orange-300 border-orange-500',
     };
 
     $color = $active ? $activeColors : $baseColors;
 @endphp
 
-<button type="button" {{ $attributes->merge(['class' => "$color text-xs px-4 py-1 text-neutral-950 rounded-r-lg"]) }}>
+<button type="button" {{ $attributes->merge(['class' => "$color text-xs font-semibold px-4 py-1 rounded-r-xl border border-transparent"]) }}>
     {{ $slot }}
 </button>

@@ -1,17 +1,13 @@
-@props(['active', 'icon' => null])
+@props(['active' => false, 'icon' => null])
 
 @php
-    $classes = ($active ?? false)
-                ? 'items-center flex gap-2 px-1 text-base font-medium leading-5 text-secondary focus:outline-hidden focus:text-secondary transition duration-150 ease-in-out'
-                : 'items-center flex gap-2 px-1 text-base font-medium leading-5 text-primary hover:text-secondary focus:outline-hidden focus:text-secondary transition duration-150 ease-in-out';
+    $classes = 'flex items-center gap-2 rounded-2xl px-3 py-2 text-sm font-semibold transition '
+        . ($active ? 'bg-blue/15 text-blue' : 'text-muted hover:bg-panel2 hover:text-slate-100');
 @endphp
 
 <a wire:navigate {{ $attributes->merge(['class' => $classes]) }}>
     @if ($icon)
-        @php
-            $componentName = 'lucide-' . $icon;
-        @endphp
-        <x-dynamic-component :component="$componentName" class="w-6 h-6 sm:w-5 sm:h-5"/>
+        <x-dynamic-component :component="'lucide-' . $icon" class="h-5 w-5"/>
     @endif
     {{ $slot }}
 </a>

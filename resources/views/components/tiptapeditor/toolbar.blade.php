@@ -3,7 +3,7 @@
 
     <div class="flex items-center gap-2 pt-2 flex-wrap">
         <button id="typographyDropdownButton" data-dropdown-toggle="typographyDropdown"
-                class="flex items-center justify-center rounded-lg bg-background px-3 py-1.5 text-sm font-medium text-gray-500 hover:bg-gray-200 hover:text-gray-900 focus:z-10 focus:outline-none focus:ring-4 focus:ring-gray-50 dark:bg-gray-600 dark:text-gray-400 dark:hover:bg-gray-500 dark:hover:text-white dark:focus:ring-gray-600"
+                class="flex items-center justify-center rounded-3xl bg-background px-3 py-1.5 text-sm font-medium text-muted hover:bg-slate-700 hover:text-slate-100 focus:z-10 focus:outline-none focus:ring-4 focus:ring-gray-50 dark:bg-gray-600 dark:text-muted dark:hover:bg-gray-500 dark:hover:text-white dark:focus:ring-gray-600"
                 type="button">
             Format
             <svg class="-me-0.5 ms-1.5 h-3.5 w-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -13,32 +13,32 @@
             </svg>
         </button>
         <div class="ps-1.5">
-            <span class="block w-px h-4 bg-gray-300 dark:bg-gray-600"></span>
+            <span class="block w-px h-4 bg-slate-600 dark:bg-gray-600"></span>
         </div>
         <!-- Heading Dropdown -->
-        <div id="typographyDropdown" class="z-10 hidden w-72 rounded-sm bg-white p-2 shadow-sm dark:bg-gray-700">
+        <div id="typographyDropdown" class="z-10 hidden w-72 rounded-sm bg-panel p-2 shadow-sm dark:bg-slate-700">
             <ul class="space-y-1 text-sm font-medium" aria-labelledby="typographyDropdownButton">
                 <li>
                     <button id="toggleParagraphButton" type="button"
-                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-gray-100 text-gray-900 dark:hover:bg-gray-600 dark:text-white">
+                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-panel2 text-slate-100 dark:hover:bg-gray-600 dark:text-white">
                         Paragraph
                     </button>
                 </li>
                 <li>
                     <button data-heading-level="1" type="button"
-                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-gray-100 text-gray-900 dark:hover:bg-gray-600 dark:text-white">
+                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-panel2 text-slate-100 dark:hover:bg-gray-600 dark:text-white">
                         Heading 1
                     </button>
                 </li>
                 <li>
                     <button data-heading-level="2" type="button"
-                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-gray-100 text-gray-900 dark:hover:bg-gray-600 dark:text-white">
+                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-panel2 text-slate-100 dark:hover:bg-gray-600 dark:text-white">
                         Heading 2
                     </button>
                 </li>
                 <li>
                     <button data-heading-level="3" type="button"
-                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-gray-100 text-gray-900 dark:hover:bg-gray-600 dark:text-white">
+                            class="flex justify-between items-center w-full text-base rounded-sm px-3 py-2 hover:bg-panel2 text-slate-100 dark:hover:bg-gray-600 dark:text-white">
                         Heading 3
                     </button>
                 </li>
@@ -50,7 +50,7 @@
     <x-tiptapeditor.toolbar-item id="Underline" icon="underline" sr="Underline" title="Text Underline"/>
 
     <div class="px-1">
-        <span class="block w-px h-4 bg-gray-300 dark:bg-gray-600"></span>
+        <span class="block w-px h-4 bg-slate-600 dark:bg-gray-600"></span>
     </div>
 
     <x-tiptapeditor.toolbar-item id="List" icon="list" sr="List" title="Unordered List"/>
@@ -58,7 +58,7 @@
     <x-tiptapeditor.toolbar-item id="Blockquote" icon="quote" sr="Blockquote" title="Blockquote"/>
 
     <div class="px-1">
-        <span class="block w-px h-4 bg-gray-300 dark:bg-gray-600"></span>
+        <span class="block w-px h-4 bg-slate-600 dark:bg-gray-600"></span>
     </div>
 
     <x-tiptapeditor.toolbar-item id="LeftAlign" icon="align-left" sr="LeftAlign" title="Text Left"/>
@@ -67,20 +67,20 @@
     <x-tiptapeditor.toolbar-item id="Code" icon="code" sr="Code" title="Code"/>
 
     <div class="px-1">
-        <span class="block w-px h-4 bg-gray-300 dark:bg-gray-600"></span>
+        <span class="block w-px h-4 bg-slate-600 dark:bg-gray-600"></span>
     </div>
 
     <x-tiptapeditor.toolbar-item id="Link" icon="link" sr="Link" Title="Add Link"/>
     <button id="removeLinkButton"
             data-tooltip-target="tooltip-remove-link"
             type="button"
-            class="p-1.5 text-primary-muted rounded-sm cursor-pointer hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-600">
+            class="p-1.5 text-primary-muted rounded-sm cursor-pointer hover:text-primary hover:bg-panel2 dark:hover:bg-gray-600">
         <x-lucide-unlink class="w-5 h-5"/>
         <span class="sr-only">Remove link</span>
     </button>
     <div id="tooltip-remove-link"
          role="tooltip"
-         class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-lg shadow-xs opacity-0 tooltip">
+         class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-3xl shadow-xs opacity-0 tooltip">
         Remove link
         <div class="tooltip-arrow" data-popper-arrow></div>
     </div>
@@ -88,14 +88,14 @@
         <button id="addImageButton"
                 type="button"
                 data-tooltip-target="tooltip-image"
-                class="p-1.5 text-primary-muted rounded-sm cursor-pointer hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-600">
+                class="p-1.5 text-primary-muted rounded-sm cursor-pointer hover:text-primary hover:bg-panel2 dark:hover:bg-gray-600">
             <x-lucide-image class="w-5 h-5"/>
             <span class="sr-only">Add image</span>
         </button>
         <input type="file" id="editorImageInput" accept="image/*" class="hidden"/>
         <div id="tooltip-image"
              role="tooltip"
-             class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-lg shadow-xs opacity-0 tooltip">
+             class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-3xl shadow-xs opacity-0 tooltip">
             Add image
             <div class="tooltip-arrow" data-popper-arrow></div>
         </div>

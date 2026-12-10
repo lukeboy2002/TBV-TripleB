@@ -2,42 +2,89 @@
 
 namespace App\Livewire\Team;
 
+use App\Actions\Players\PlayerStatistics;
 use App\Models\User;
+use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 class TeamIndex extends Component
 {
-    use WithPagination;
+    /** Gebruikersnaam van de gekozen speler; leeg = de eerste speler. */
+    #[Url(as: 'speler')]
+    public string $player = '';
+
+    /** Leeg = alle jaren. */
+    #[Url(as: 'jaar')]
+    public ?int $year = null;
+
+    /**
+     * @return Collection<int, User>
+     */
+    #[Computed]
+    public function players(): Collection
+    {
+        // Op volgorde van de stand over alle jaren, zoals in de zijbalk
+        return app(PlayerStatistics::class)->standings();
+    }
 
     #[Computed]
-    public function users()
+    public function currentPlayer(): ?User
     {
-        return User::role('member')
-            ->with('profile')
-            ->simplePaginate(1);
+        return $this->players->firstWhere('username', $this->player) ?? $this->players->first();
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     #[Computed]
-    public function currentUser(): ?User
+    public function statistics(): ?array
     {
-        // current page returns a paginator with 1 item
-        return $this->users->first();
+        return $this->currentPlayer ? app(PlayerStatistics::class)($this->currentPlayer, $this->year) : null;
     }
 
-    public function mount(): void
+    /**
+     * @return Collection<int, int>
+     */
+    #[Computed]
+    public function years(): Collection
     {
-        if ($this->currentUser) {
-            $this->dispatch('userChanged', id: $this->currentUser->id);
-        }
+        return $this->currentPlayer ? app(PlayerStatistics::class)->yearsPlayed($this->currentPlayer) : collect();
     }
 
-    public function updatedPage(): void
+    public function selectPlayer(string $username): void
     {
-        if ($this->currentUser) {
-            $this->dispatch('userChanged', id: $this->currentUser->id);
+        $this->player = $username;
+        $this->year = null;
+        unset($this->currentPlayer, $this->statistics, $this->years);
+    }
+
+    public function selectYear(?int $year): void
+    {
+        $this->year = $year;
+        unset($this->statistics);
+    }
+
+    #[On('game-completed')]
+    public function refreshStatistics(): void
+    {
+        unset($this->players, $this->currentPlayer, $this->statistics, $this->years);
+    }
+
+    /**
+     * Eigen profielfoto als die er is, anders de standaardfoto uit members/.
+     */
+    public function photoUrl(User $user): string
+    {
+        if ($user->profile_photo_path) {
+            return $user->profile_photo_url;
         }
+
+        return $user->profile?->image_path
+            ? asset('storage/'.$user->profile->image_path)
+            : $user->profile_photo_url;
     }
 
     public function render()

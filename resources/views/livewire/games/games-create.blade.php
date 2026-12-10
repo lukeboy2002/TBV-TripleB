@@ -90,7 +90,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
                                 @foreach($availablePlayers as $player)
                                     <label
-                                        class="flex items-center text-primary space-x-2 p-2 border border-secondary/30 rounded-lg cursor-pointer hover:bg-background-hover hover:text-secondary hover:border-secondary">
+                                        class="flex items-center text-primary space-x-2 p-2 border border-slate-700 rounded-lg cursor-pointer hover:bg-background-hover hover:text-secondary hover:border-secondary">
                                         <x-form.checkbox wire:model="selectedPlayers" value="{{ $player->id }}"/>
                                         <span>{{ ucfirst($player->username) }}</span>
                                     </label>

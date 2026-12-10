@@ -17,7 +17,7 @@
         type="button"
         data-tooltip-target="{{ $tooltipId }}"
         {{ $attributes->merge([
-            'class' => "p-1.5 text-primary-muted rounded-sm cursor-pointer hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-600 {$class}"
+            'class' => "p-1.5 text-primary-muted rounded-sm cursor-pointer hover:text-primary hover:bg-panel2 dark:hover:bg-gray-600 {$class}"
         ]) }}
 >
     @if($icon)
@@ -34,14 +34,14 @@
 <div
         id="{{ $tooltipId }}"
         role="tooltip"
-        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-lg shadow-xs opacity-0 tooltip"
+        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-primary transition-opacity duration-300 bg-background rounded-3xl shadow-xs opacity-0 tooltip"
 >
     {{ $title }}
     <div class="tooltip-arrow" data-popper-arrow></div>
 </div>
 
 {{--    <button id="toggleBoldButton" data-tooltip-target="tooltip-bold" type="button"--}}
-{{--            class="p-1.5 text-gray-500 rounded-sm cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-600">--}}
+{{--            class="p-1.5 text-muted rounded-sm cursor-pointer hover:text-slate-100 hover:bg-panel2 dark:text-muted dark:hover:text-white dark:hover:bg-gray-600">--}}
 {{--        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"--}}
 {{--             fill="none" viewBox="0 0 24 24">--}}
 {{--            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"--}}
@@ -50,7 +50,7 @@
 {{--        <span class="sr-only">Bold</span>--}}
 {{--    </button>--}}
 {{--    <div id="tooltip-bold" role="tooltip"--}}
-{{--         class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700">--}}
+{{--         class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-ink rounded-lg shadow-xs opacity-0 tooltip dark:bg-slate-700">--}}
 {{--        Toggle bold--}}
 {{--        <div class="tooltip-arrow" data-popper-arrow></div>--}}
 {{--    </div>--}}

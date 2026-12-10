@@ -7,19 +7,15 @@
 </x-link.navigation>
 
 <x-link.navigation href="{{ route('games') }}" :active="request()->routeIs('games')" icon="dices">
-    {{ __('Games') }}
+    Stand
 </x-link.navigation>
 
-<x-link.navigation href="{{ route('albums.index') }}" :active="request()->routeIs('albums.*')" icon="images">
-    {{ __('Images') }}
-</x-link.navigation>
+{{-- Afbeeldingen staat (voorlopig) niet in het menu --}}
 
-<x-link.navigation href="{{ route('posts.index') }}" :active="request()->routeIs('posts.*')" icon="newspaper">
-    {{ __('Blog') }}
-</x-link.navigation>
+{{-- Blog staat (voorlopig) niet in het menu --}}
 
 @hasanyrole('member|admin')
-<x-link.navigation href="{{ route('events.index') }}" :active="request()->routeIs('events.*')" icon="calendar-days">
-    {{ __('Events') }}
+<x-link.navigation href="{{ route('agenda.index') }}" :active="request()->routeIs('agenda.*')" icon="calendar-days">
+    Agenda
 </x-link.navigation>
 @endhasanyrole

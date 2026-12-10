@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SanitizesHtml;
 use Cviebrock\EloquentSluggable\Sluggable;
 use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,7 @@ class Event extends Model
     use HasFactory;
 
     use HasTags;
+    use SanitizesHtml;
     use Sluggable;
 
     /**
@@ -43,6 +45,14 @@ class Event extends Model
     public function getRouteKeyName()
     {
         return 'slug';
+    }
+
+    /**
+     * De tekst van de uitnodiging, veilig om als HTML te tonen (gelijk aan de app).
+     */
+    public function safeBody(): string
+    {
+        return $this->sanitizeHtml($this->body);
     }
 
     public function user(): BelongsTo

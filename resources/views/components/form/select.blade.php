@@ -1,6 +1,6 @@
 @props(['disabled' => false])
 
-<select {{ $disabled ? 'disabled' : '' }} {!! $attributes->merge(['class' => 'bg-transparent text-sm text-primary-muted placeholder-primary-muted rounded-lg block p-2.5 border border-secondary/30 focus:border-secondary focus:outline-none focus:ring-0']) !!}>
+<select {{ $disabled ? 'disabled' : '' }} {!! $attributes->merge(['class' => 'block rounded-2xl border border-slate-700 bg-panel2 py-3 text-slate-100 placeholder:text-muted focus:border-blue focus:outline-none focus:ring-0 [color-scheme:dark] px-4']) !!}>
     {{ $slot }}
 </select>
 

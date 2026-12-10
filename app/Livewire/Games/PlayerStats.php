@@ -2,61 +2,65 @@
 
 namespace App\Livewire\Games;
 
+use App\Actions\Players\PlayerStatistics;
 use App\Models\User;
+use Illuminate\Support\Collection;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
+/**
+ * De stand, zoals in de app: sorteren op punten, gemiddelde, gewonnen, bekers of gespeeld.
+ * Telt alleen afgeronde wedstrijden mee.
+ */
 class PlayerStats extends Component
 {
-    #[Url(history: true)]
-    public $sortBy = 'username';
-
-    #[Url(history: true)]
-    public $sortDir = 'ASC';
-
-    protected $listeners = ['game-completed' => '$refresh'];
-
-    protected $columnMap = [
-        'played' => 'total_games_played',
-        'points' => 'total_points',
-        'avg' => 'average_points',
-        'won' => 'total_games_won',
-        'cup' => 'total_cups_won',
-        'username' => 'username',
+    /**
+     * Kolommen waarop gesorteerd kan worden, met hun label.
+     *
+     * @var array<string, string>
+     */
+    public const SORTABLE_COLUMNS = [
+        'completed_points' => 'Punten',
+        'completed_average' => 'Gem.',
+        'completed_won' => 'Gewonnen',
+        'completed_cups' => 'Bekers',
+        'completed_played' => 'Gespeeld',
     ];
 
-    public function setSortBy($sortByField)
+    #[Url(as: 'sort')]
+    public string $sortBy = 'completed_points';
+
+    public function sort(string $column): void
     {
-        if ($this->sortBy === $sortByField) {
-            $this->sortDir = ($this->sortDir == 'ASC') ? 'DESC' : 'ASC';
-
-            return;
+        if (array_key_exists($column, self::SORTABLE_COLUMNS)) {
+            $this->sortBy = $column;
+            unset($this->players);
         }
+    }
 
-        $this->sortBy = $sortByField;
-        $this->sortDir = 'ASC';
+    #[On('game-completed')]
+    public function refreshStandings(): void
+    {
+        unset($this->players);
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    #[Computed]
+    public function players(): Collection
+    {
+        $sortBy = array_key_exists($this->sortBy, self::SORTABLE_COLUMNS) ? $this->sortBy : 'completed_points';
+
+        return app(PlayerStatistics::class)->standings(sortBy: $sortBy);
     }
 
     public function render()
     {
-        $sortField = $this->columnMap[$this->sortBy] ?? $this->sortBy;
-
-        $players = User::role('member')
-            ->with('profile')
-            ->withCount(['gamePlayers as total_games_played'])
-            ->withSum('gamePlayers as total_points', 'points')
-            ->withAvg('gamePlayers as average_points', 'points')
-            ->withCount(['gamePlayers as total_games_won' => function ($query) {
-                $query->where('is_winner', true);
-            }])
-            ->withCount(['gamePlayers as total_cups_won' => function ($query) {
-                $query->where('position', 1);
-            }])
-            ->orderBy($sortField, $this->sortDir)
-            ->get();
-
         return view('livewire.games.player-stats', [
-            'players' => $players,
+            'columns' => self::SORTABLE_COLUMNS,
         ]);
     }
 }
