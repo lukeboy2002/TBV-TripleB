@@ -1,5 +1,5 @@
 <div>
-    <x-heading.sub>{{ __('Edit User') }}, {{ $user->username }}</x-heading.sub>
+    <x-heading.sub>{{ __('Edit User') }}, {{ $user->displayName() }}</x-heading.sub>
     <div class="flex flex-col gap-6">
         <x-card.default>
             <div class="flex flex-col gap-2 mb-4">

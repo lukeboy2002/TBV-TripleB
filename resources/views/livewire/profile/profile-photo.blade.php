@@ -1,8 +1,8 @@
 <section class="pool-felt overflow-hidden rounded-3xl border border-slate-700/80 p-5 shadow-xl">
     <div class="flex items-center gap-4">
-        <img src="{{ $this->photoUrl() }}" alt="{{ $user->username }}" class="h-20 w-20 shrink-0 rounded-full border-2 border-white/30 object-cover object-top">
+        <img src="{{ $this->photoUrl() }}" alt="{{ $user->displayName() }}" class="h-20 w-20 shrink-0 rounded-full border-2 border-white/30 object-cover object-top">
         <div class="min-w-0">
-            <h2 class="truncate text-2xl font-black tracking-tight">{{ $user->username }}</h2>
+            <h2 class="truncate text-2xl font-black tracking-tight">{{ $user->displayName() }}</h2>
             <p class="truncate text-sm text-slate-200">{{ $user->name }}@if ($user->profile?->city) · {{ $user->profile->city }}@endif</p>
         </div>
     </div>

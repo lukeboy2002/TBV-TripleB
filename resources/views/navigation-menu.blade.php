@@ -51,7 +51,7 @@
 
                         <x-slot name="content">
                             <div class="px-4 pt-3 pb-2">
-                                <div class="font-bold">{{ $user->username }}</div>
+                                <div class="font-bold">{{ $user->displayName() }}</div>
                                 <div class="text-xs text-muted">{{ __('Manage Account') }}</div>
                             </div>
 

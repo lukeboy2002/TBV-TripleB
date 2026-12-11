@@ -21,7 +21,7 @@
                              'ring-3 ring-blue ring-offset-2 ring-offset-ink' => $isCurrent,
                              'opacity-70' => ! $isCurrent,
                          ])>
-                    <span @class(['w-full truncate text-center', 'text-blue' => $isCurrent, 'text-muted' => ! $isCurrent])>{{ $teamPlayer->username }}</span>
+                    <span @class(['w-full truncate text-center', 'text-blue' => $isCurrent, 'text-muted' => ! $isCurrent])>{{ $teamPlayer->displayName() }}</span>
                 </button>
             @endforeach
         </nav>
@@ -31,10 +31,10 @@
             <main class="min-w-0 space-y-5">
                 {{-- Profiel --}}
                 <section class="pool-felt overflow-hidden rounded-3xl border border-slate-700/80 shadow-xl sm:flex">
-                    <img src="{{ $this->photoUrl($player) }}" alt="{{ $player->username }}"
+                    <img src="{{ $this->photoUrl($player) }}" alt="{{ $player->displayName() }}"
                          class="aspect-square w-full object-cover object-top sm:w-64 sm:shrink-0">
                     <div class="min-w-0 p-5">
-                        <h2 class="truncate text-3xl font-black tracking-tight">{{ $player->username }}</h2>
+                        <h2 class="truncate text-3xl font-black tracking-tight">{{ $player->displayName() }}</h2>
                         <p class="truncate text-sm text-slate-200">{{ $player->name }}@if ($player->profile?->city) · {{ $player->profile->city }}@endif</p>
                         @if ($stats['rank'])
                             <p class="mt-1 text-sm font-semibold text-cyan-100">#{{ $stats['rank'] }} van {{ $stats['players_ranked'] }} in de stand</p>
@@ -104,7 +104,7 @@
                             ])>
                             <span @class(['w-5 text-center font-black tabular-nums', 'text-blue' => $loop->index < 3, 'text-muted' => $loop->index >= 3])>{{ $loop->iteration }}</span>
                             <img src="{{ $this->photoUrl($teamPlayer) }}" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded-full object-cover object-top">
-                            <span class="flex-1 truncate">{{ $teamPlayer->username }}</span>
+                            <span class="flex-1 truncate">{{ $teamPlayer->displayName() }}</span>
                             <b class="tabular-nums text-slate-100">{{ (int) $teamPlayer->completed_points }}</b>
                         </button>
                     @endforeach

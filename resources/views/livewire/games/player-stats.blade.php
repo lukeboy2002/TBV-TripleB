@@ -21,7 +21,7 @@
                 <img src="{{ $player->profile_photo_path ? $player->profile_photo_url : ($player->profile?->image_path ? asset('storage/'.$player->profile->image_path) : $player->profile_photo_url) }}"
                      alt="" loading="lazy" class="h-10 w-10 shrink-0 rounded-full object-cover object-top">
                 <div class="min-w-0 flex-1">
-                    <p class="truncate font-bold">{{ $player->username }}</p>
+                    <p class="truncate font-bold">{{ $player->displayName() }}</p>
                     <p class="text-xs text-muted">
                         {{ (int) $player->completed_played }} gespeeld · {{ (int) $player->completed_won }} 👑 · {{ (int) $player->completed_cups }} 🏆
                     </p>

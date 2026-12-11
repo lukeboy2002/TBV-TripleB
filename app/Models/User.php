@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
@@ -73,6 +74,14 @@ class User extends Authenticatable implements HasPasskeys
     public function getRouteKeyName()
     {
         return 'username';
+    }
+
+    /**
+     * De gebruikersnaam zoals hij overal getoond wordt: met een hoofdletter (gelijk aan de app).
+     */
+    public function displayName(): string
+    {
+        return Str::ucfirst($this->username);
     }
 
     public function profile(): HasOne
