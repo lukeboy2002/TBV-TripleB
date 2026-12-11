@@ -4,6 +4,9 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <title>{{ $title ? $title.' - ' : '' }}{{ config('app.name', 'Laravel') }}</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <!-- Fonts (gelijk aan de app) -->
 <link rel="preconnect" href="https://fonts.bunny.net">
