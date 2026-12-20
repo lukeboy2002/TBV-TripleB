@@ -1,4 +1,4 @@
-<div>
+<div id="recent-games" class="scroll-mt-24">
     <x-card.default>
         @if($recentGames->isEmpty())
             <div class="text-primary-muted flex flex-col items-center gap-2">
@@ -73,6 +73,6 @@
         @endif
     </x-card.default>
     <div class="px-4 py-4">
-        {{ $recentGames->links() }}
+        {{ $recentGames->links(data: ['scrollTo' => '#recent-games']) }}
     </div>
 </div>
