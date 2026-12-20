@@ -31,6 +31,7 @@ Route::middleware(['auth', config('jetstream.auth_session'), 'verified'])->group
     Route::get('users/{user:username}/edit', [UserRolesController::class, 'edit'])->middleware('role:admin')->name('users.edit');
     Route::get('game/create', App\Http\Controllers\Admin\GamesController::class)->middleware('role:admin|member')->name('game.create');
     Route::get('agenda', [AgendaController::class, 'index'])->middleware('role:admin|member')->name('agenda.index');
+    Route::get('agenda/create', [AgendaController::class, 'create'])->middleware('role:admin|member')->name('agenda.create');
     Route::get('agenda/{event:slug}', [AgendaController::class, 'show'])->middleware('role:admin|member')->name('agenda.show');
     // Oude adressen (bijv. in eerder verstuurde mails) blijven werken.
     Route::permanentRedirect('events', '/agenda');

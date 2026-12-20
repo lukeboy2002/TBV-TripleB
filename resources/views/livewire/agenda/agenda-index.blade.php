@@ -1,8 +1,9 @@
-{{-- Zelfde pagina en teksten als de agenda in de app (zonder knop voor een nieuwe uitnodiging: dat gaat via de app) --}}
+{{-- Zelfde pagina en teksten als de agenda in de app --}}
 @use(App\Enums\AttendanceStatus)
 <div class="mx-auto max-w-2xl">
     <div class="mb-4 flex items-center justify-between">
         <h1 class="text-2xl font-black tracking-tight">Agenda</h1>
+        <a href="{{ route('agenda.create') }}" wire:navigate class="rounded-2xl bg-blue px-4 py-2.5 text-sm font-bold shadow-lg shadow-blue/20 hover:bg-sky-400">+ Uitnodiging</a>
     </div>
 
     <div class="space-y-3">

@@ -1,10 +1,13 @@
 <?php
 
+use App\Livewire\Agenda\AgendaCreate;
 use App\Livewire\Agenda\AgendaIndex;
 use App\Livewire\Agenda\AgendaShow;
 use App\Models\Event;
 use App\Models\EventAttendance;
 use App\Models\User;
+use App\Notifications\EventInvitation;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
 
@@ -65,4 +68,44 @@ test('old event addresses lead to the agenda', function () {
 
 test('guests cannot see the agenda', function () {
     $this->get('/agenda')->assertRedirect(route('login'));
+});
+
+test('a player can create an invitation from the agenda', function () {
+    Notification::fake();
+    $this->withoutDefer();
+    $other = User::factory()->create();
+    $other->assignRole('member');
+
+    $this->actingAs($this->member)->get('/agenda')->assertOk()->assertSee(route('agenda.create'), false);
+    $this->actingAs($this->member)->get('/agenda/create')->assertOk()->assertSeeText('Nieuwe uitnodiging');
+
+    Livewire::actingAs($this->member)->test(AgendaCreate::class)
+        ->set('title', 'Biljartavond')
+        ->set('date', now()->addDays(2)->format('Y-m-d\TH:i'))
+        ->set('body', "Eerste regel\n\nTweede alinea")
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertRedirect(route('agenda.show', 'biljartavond'));
+
+    $event = Event::query()->where('slug', 'biljartavond')->firstOrFail();
+    expect($event->user_id)->toBe($this->member->id)
+        ->and($event->body)->toBe('<p>Eerste regel</p><p>Tweede alinea</p>')
+        ->and(EventAttendance::query()->where('event_id', $event->id)->where('user_id', $this->member->id)->value('status'))->toBe('attending');
+
+    Notification::assertSentTo($other, EventInvitation::class);
+    Notification::assertNotSentTo($this->member, EventInvitation::class);
+});
+
+test('an invitation needs a title and a date in the future', function () {
+    Livewire::actingAs($this->member)->test(AgendaCreate::class)
+        ->set('title', '')
+        ->set('date', now()->subDay()->format('Y-m-d\TH:i'))
+        ->call('save')
+        ->assertHasErrors(['title', 'date']);
+
+    expect(Event::query()->count())->toBe(0);
+});
+
+test('someone without the member role cannot create an invitation', function () {
+    $this->actingAs(User::factory()->create())->get('/agenda/create')->assertForbidden();
 });

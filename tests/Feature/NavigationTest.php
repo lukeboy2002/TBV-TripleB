@@ -28,7 +28,7 @@ test('images are not in the menus, but their pages still work; the blog is gone'
         ->assertSeeText('Agenda');
 });
 
-test('invite, new game and new event are no longer offered', function () {
+test('invite and new game are no longer offered', function () {
     $permissions = collect(['create:user', 'create:game', 'create:event'])
         ->map(fn (string $name) => Permission::firstOrCreate(['name' => $name]));
 

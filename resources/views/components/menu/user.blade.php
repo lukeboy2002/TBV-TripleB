@@ -1,7 +1,6 @@
 @php
     $user = auth()->user();
-    // Uitnodigen, nieuw spel en nieuw event staan niet meer in het menu:
-    // spellen en agenda-uitnodigingen worden in de app gemaakt.
+    // Uitnodigen en nieuw spel staan niet in het menu; een uitnodiging maak je vanuit de agenda.
     $showMenuBorders = $user?->hasRole('admin');
 @endphp
 

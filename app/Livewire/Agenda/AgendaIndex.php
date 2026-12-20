@@ -11,7 +11,6 @@ use Livewire\Component;
 
 /**
  * Agenda: komende uitnodigingen met wie er komt. Zelfde pagina en teksten als in de app.
- * Uitnodigingen maken gebeurt in de app.
  */
 class AgendaIndex extends Component
 {
