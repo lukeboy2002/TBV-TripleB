@@ -104,11 +104,6 @@ class User extends Authenticatable implements HasPasskeys
         return $this->hasMany(GamePlayer::class);
     }
 
-    public function albums(): HasMany
-    {
-        return $this->hasMany(Album::class);
-    }
-
     public function games()
     {
         return $this->belongsToMany(Game::class, 'game_players')

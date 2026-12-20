@@ -44,11 +44,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $gamePermission3 = Permission::create(['name' => 'update:game']);
         $gamePermission4 = Permission::create(['name' => 'delete:game']);
 
-        // ALBUM MODEL
-        $albumPermission1 = Permission::create(['name' => 'create:album']);
-        $albumPermission2 = Permission::create(['name' => 'view:album']);
-        $albumPermission3 = Permission::create(['name' => 'update:album']);
-        $albumPermission4 = Permission::create(['name' => 'delete:album']);
+        // AFBEELDINGEN (editor)
         $imagePermission1 = Permission::create(['name' => 'upload:image']);
 
         // AGENDA MODEL
@@ -79,10 +75,6 @@ class RolesAndPermissionsSeeder extends Seeder
             $gamePermission2,
             $gamePermission3,
             $gamePermission4,
-            $albumPermission1,
-            $albumPermission2,
-            $albumPermission3,
-            $albumPermission4,
             $imagePermission1,
             $eventPermission1,
             $eventPermission2,
@@ -94,8 +86,6 @@ class RolesAndPermissionsSeeder extends Seeder
             $userPermission2,
             $gamePermission1,
             $gamePermission2,
-            $albumPermission1,
-            $albumPermission2,
             $imagePermission1,
             $eventPermission1,
             $eventPermission2,

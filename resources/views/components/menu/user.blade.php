@@ -19,8 +19,6 @@
 </x-dropdown-link>
 @endrole
 
-{{-- Album maken staat (voorlopig) niet in het menu, net als Afbeeldingen --}}
-
 @if($showMenuBorders)
     <div class="my-2 border-t border-slate-700"></div>
 @endif

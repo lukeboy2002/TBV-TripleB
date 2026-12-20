@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Album;
 use App\Models\Event;
 use App\Models\EventAttendance;
 use App\Models\Profile;
@@ -51,15 +50,6 @@ class DatabaseSeeder extends Seeder
             $profile = Profile::create([
                 'user_id' => $user->id,
             ]);
-        }
-
-        $albums = Album::factory(8)
-            ->recycle([$members])
-            ->create();
-        foreach ($albums as $album) {
-            $random_tag = rand(0, 3);
-            $tag = $tags[$random_tag];
-            $album->tags()->attach($tag);
         }
 
         $events = Event::factory(8)

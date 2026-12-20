@@ -12,9 +12,9 @@ beforeEach(function () {
 test('images are not in the menus, but their pages still work; the blog is gone', function () {
     $this->get('/')->assertOk()
         ->assertDontSee('/posts', false)
-        ->assertDontSee(route('albums.index').'"', false);
+        ->assertDontSee('/albums', false);
     $this->get('/posts')->assertNotFound();
-    $this->get('/albums')->assertOk();
+    $this->get('/albums')->assertNotFound();
 
     $member = User::factory()->create();
     $member->assignRole('member');
@@ -22,8 +22,8 @@ test('images are not in the menus, but their pages still work; the blog is gone'
     $this->actingAs($member)->get('/')->assertOk()
         ->assertDontSee('/posts', false)
         ->assertDontSee('/post/create', false)
-        ->assertDontSee(route('albums.index').'"', false)
-        ->assertDontSee(route('album.create').'"', false)
+        ->assertDontSee('/albums', false)
+        ->assertDontSee('/album/create', false)
         ->assertSee(route('agenda.index'), false)
         ->assertSeeText('Agenda');
 });
